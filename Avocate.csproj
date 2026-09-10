@@ -68,6 +68,15 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dashboard.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\FormEntry.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\MenuEntry.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\ModuleInformation.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\RoleBasedPermission.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\Roles.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\RoleToModulePermission.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\UserEntry.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\UserToBranchPermission.aspx" />
+    <Content Include="ERPConfiguration\UserAuthorization\UserToRolePermission.aspx" />
     <Content Include="Index.html" />
     <Content Include="Login.aspx" />
     <Content Include="Web.config" />
@@ -81,6 +90,69 @@
       <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="DatabaseConnection.cs" />
+    <Compile Include="ERPConfiguration\UserAuthorization\FormEntry.aspx.cs">
+      <DependentUpon>FormEntry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\FormEntry.aspx.designer.cs">
+      <DependentUpon>FormEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\MenuEntry.aspx.cs">
+      <DependentUpon>MenuEntry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\MenuEntry.aspx.designer.cs">
+      <DependentUpon>MenuEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\ModuleInformation.aspx.cs">
+      <DependentUpon>ModuleInformation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\ModuleInformation.aspx.designer.cs">
+      <DependentUpon>ModuleInformation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\RoleBasedPermission.aspx.cs">
+      <DependentUpon>RoleBasedPermission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\RoleBasedPermission.aspx.designer.cs">
+      <DependentUpon>RoleBasedPermission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\Roles.aspx.cs">
+      <DependentUpon>Roles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\Roles.aspx.designer.cs">
+      <DependentUpon>Roles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\RoleToModulePermission.aspx.cs">
+      <DependentUpon>RoleToModulePermission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\RoleToModulePermission.aspx.designer.cs">
+      <DependentUpon>RoleToModulePermission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\UserEntry.aspx.cs">
+      <DependentUpon>UserEntry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\UserEntry.aspx.designer.cs">
+      <DependentUpon>UserEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\UserToBranchPermission.aspx.cs">
+      <DependentUpon>UserToBranchPermission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\UserToBranchPermission.aspx.designer.cs">
+      <DependentUpon>UserToBranchPermission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\UserToRolePermission.aspx.cs">
+      <DependentUpon>UserToRolePermission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ERPConfiguration\UserAuthorization\UserToRolePermission.aspx.designer.cs">
+      <DependentUpon>UserToRolePermission.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
