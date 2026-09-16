@@ -150,6 +150,15 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.TextBox txtClientName;
 
         /// <summary>
+        /// txtClientNameBangla control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientNameBangla;
+
+        /// <summary>
         /// txtClientFatherName control.
         /// </summary>
         /// <remarks>
@@ -157,6 +166,33 @@ namespace Avocate.CaseManagement.CasesInformation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtClientFatherName;
+
+        /// <summary>
+        /// txtClientFatherNameBangla control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientFatherNameBangla;
+
+        /// <summary>
+        /// txtClientMother control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientMother;
+
+        /// <summary>
+        /// txtClientMotherBangla control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientMotherBangla;
 
         /// <summary>
         /// txtClientPhone control.
@@ -168,6 +204,42 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.TextBox txtClientPhone;
 
         /// <summary>
+        /// txtClientPhone2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientPhone2;
+
+        /// <summary>
+        /// txtClientPhone3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientPhone3;
+
+        /// <summary>
+        /// txtClientPhone4 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientPhone4;
+
+        /// <summary>
+        /// txtClientPhone5 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientPhone5;
+
+        /// <summary>
         /// txtClientAddress control.
         /// </summary>
         /// <remarks>
@@ -175,6 +247,33 @@ namespace Avocate.CaseManagement.CasesInformation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtClientAddress;
+
+        /// <summary>
+        /// txtClientAddressBangla control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtClientAddressBangla;
+
+        /// <summary>
+        /// txtParmanetAddress control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtParmanetAddress;
+
+        /// <summary>
+        /// txtParmanetAddressBangla control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtParmanetAddressBangla;
 
         /// <summary>
         /// lblMsg control.

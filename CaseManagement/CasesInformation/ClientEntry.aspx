@@ -202,20 +202,27 @@
                                 <ItemStyle Width="5%" />
                             </asp:TemplateField>
 
-                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="20%" />
-                            <asp:BoundField DataField="FatherName" HeaderText="Father's Name (বাবার নাম)" ItemStyle-Width="18%" />
-                            <asp:BoundField DataField="Phone" HeaderText="Mobile (মোবাইল)" ItemStyle-Width="13%" />
-                            <asp:BoundField DataField="Address" HeaderText="Address (ঠিকানা)" ItemStyle-Width="20%" />
+                            <asp:BoundField DataField="ClientID" HeaderText="Client ID" ItemStyle-Width="5%" />
+                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="15%" />
+                            <asp:BoundField DataField="FatherName" HeaderText="Father's Name (বাবার নাম)" ItemStyle-Width="10%" />
+                            <asp:BoundField DataField="Phone" HeaderText="Mobile (মোবাইল)" ItemStyle-Width="10%" />
+                            <asp:BoundField DataField="Address" HeaderText="Address (ঠিকানা)" ItemStyle-Width="15%" />
 
-                            <asp:TemplateField HeaderText="Cases (মামলা)" ItemStyle-Width="8%">
+                            <asp:TemplateField HeaderText="Cases (মামলা)" ItemStyle-Width="5%">
                                 <ItemTemplate>
                                     <span class="badge-case-count"><%# Eval("CaseCount") %></span>
                                 </ItemTemplate>
                             </asp:TemplateField>
 
-                            <asp:TemplateField HeaderText="Action (কার্যক্রম)" ItemStyle-Width="16%">
+                            <asp:TemplateField HeaderText="Action (কার্যক্রম)" ItemStyle-Width="40%">
                                 <ItemTemplate>
                                     <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
+                                        <asp:LinkButton ID="LinkButton1" runat="server" Text="View Case (কেস দেখুন)" CommandName="ViewCase" CommandArgument='<%# Eval("ClientID") %>'
+                                            Style="background-color: #e3f2fd; color: #1976d2; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid #90caf9;" />
+
+                                        <asp:LinkButton ID="lnkViewCase" runat="server" Text="Edit Case (এডিট কেস)" CommandName="EditCase" CommandArgument='<%# Eval("ClientID") %>'
+                                            Style="background-color: #e3f2fd; color: #1976d2; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid #90caf9;" />
+                                        
                                         <asp:LinkButton ID="lnkEditClient" runat="server" Text="Edit (এডিট)" CommandName="EditClient" CommandArgument='<%# Eval("ClientID") %>'
                                             Style="background-color: #e3f2fd; color: #1976d2; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid #90caf9;" />
 
@@ -252,30 +259,89 @@
                                     <fieldset class="section-box client-box">
                                         <legend>Client Information (ক্লায়েন্ট তথ্য)</legend>
                                         <div class="row g-3">
-                                            <div class="col-md-3">
+                                            <div class="col-md-1">
                                                 <label class="form-label small fw-bold">Cliant ID</label>
                                                 <asp:TextBox ID="txtCliantID" runat="server" ReadOnly="true" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold req">Client Name (ক্লায়েন্ট নাম)</label>
+
+                                            <div class="col-md-2">
+                                                <label class="form-label small fw-bold req">Client Name English (ক্লায়েন্ট নাম)</label>
                                                 <asp:TextBox ID="txtClientName" runat="server" CssClass="form-control form-control-sm" placeholder="Full name"></asp:TextBox>
                                                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientName"
                                                     ErrorMessage="Please enter the client name" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
                                             </div>
+
                                             <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Father's Name (বাবার নাম)</label>
-                                                <asp:TextBox ID="txtClientFatherName" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <label class="form-label small fw-bold req">Client Name Bangla(ক্লায়েন্ট নাম)</label>
+                                                <asp:TextBox ID="txtClientNameBangla" runat="server" CssClass="form-control form-control-sm" placeholder="Full name Bangla"></asp:TextBox>
+                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientName"
+                                                    ErrorMessage="Please enter the client name" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Father's Name English (বাবার নাম)</label>
+                                                <asp:TextBox ID="txtClientFatherName" runat="server" CssClass="form-control form-control-sm" placeholder="Father's Name English"></asp:TextBox>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Father's Name Bangla (বাবার নাম)</label>
+                                                <asp:TextBox ID="txtClientFatherNameBangla" runat="server" CssClass="form-control form-control-sm" placeholder="Father's Name Bangla"></asp:TextBox>
+                                            </div>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Mother's Name English (মায়ের নাম)</label>
+                                                <asp:TextBox ID="txtClientMother" runat="server" CssClass="form-control form-control-sm" placeholder="Mother's Name English"></asp:TextBox>
+                                            </div>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Mother's Name Bangla (মায়ের নাম)</label>
+                                                <asp:TextBox ID="txtClientMotherBangla" runat="server" CssClass="form-control form-control-sm" placeholder="Mother's Name Bangla"></asp:TextBox>
                                             </div>
                                             <div class="col-md-3">
-                                                <label class="form-label small fw-bold req">Client Mobile (ক্লায়েন্ট মোবাইল)</label>
+                                                <label class="form-label small fw-bold req">Client Mobile-1 (ক্লায়েন্ট মোবাইল)</label>
                                                 <asp:TextBox ID="txtClientPhone" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
-                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientPhone"
-                                                    ErrorMessage="Please enter the client's mobile number" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
                                             </div>
-                                            <div class="col-md-12">
-                                                <label class="form-label small fw-bold">Client Address (ক্লায়েন্ট ঠিকানা)</label>
-                                                <asp:TextBox ID="txtClientAddress" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2"></asp:TextBox>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Client Mobile-2 (ক্লায়েন্ট মোবাইল)</label>
+                                                <asp:TextBox ID="txtClientPhone2" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
                                             </div>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Client Mobile-3 (ক্লায়েন্ট মোবাইল)</label>
+                                                <asp:TextBox ID="txtClientPhone3" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
+                                            </div>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Client Mobile-4 (ক্লায়েন্ট মোবাইল)</label>
+                                                <asp:TextBox ID="txtClientPhone4" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
+                                            </div>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Client Mobile-5 (ক্লায়েন্ট মোবাইল)</label>
+                                                <asp:TextBox ID="txtClientPhone5" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Present Address English (ক্লায়েন্ট বর্তমান ঠিকানা)</label>
+                                                <asp:TextBox ID="txtClientAddress" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2" placeholder="Present Address English"></asp:TextBox>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Present Address Bangla (ক্লায়েন্ট বর্তমান ঠিকানা)</label>
+                                                <asp:TextBox ID="txtClientAddressBangla" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2" placeholder="Present Address Bangla"></asp:TextBox>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold"> Parmanet Address English (ক্লায়েন্ট স্থায়ী ঠিকানা)</label>
+                                                <asp:TextBox ID="txtParmanetAddress" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2" placeholder="Parmanet Address English"></asp:TextBox>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold"> Parmanet Address Bangla (ক্লায়েন্ট স্থায়ী ঠিকানা)</label>
+                                                <asp:TextBox ID="txtParmanetAddressBangla" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2" placeholder="Parmanet Address Bangla"></asp:TextBox>
+                                            </div>
+
                                         </div>
                                     </fieldset>
 

@@ -6,12 +6,11 @@
     <title>Case Entry</title>
 
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
     <!-- Select2 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
     <!-- Select2 Bootstrap 5 Theme -->
-    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
-
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet"/>
     <!-- jQuery (Must be loaded before Select2 JS) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <!-- Select2 JS -->
@@ -55,10 +54,6 @@
         }
 
         /* ================= TABLE / GRID ================= */
-        .table-dark-custom {
-            background-color: #1f4e78;
-            color: white;
-        }
         .grid {
             width: 100%;
             background: white;
@@ -75,14 +70,6 @@
             padding: 8px;
             border-bottom: 1px solid #eef0f2;
             vertical-align: middle;
-        }
-
-        /* ================= PANEL SWITCH ================= */
-        .panel {
-            display: none;
-        }
-        .panel.active {
-            display: block;
         }
 
         /* ================= LIST TOOLBAR ================= */
@@ -123,7 +110,7 @@
             color: #8a6d1f !important;
         }
 
-        /* ================= INLINE INPUT ROW (Party Entry) ================= */
+        /* ================= CLIENT SUMMARY ROW (Step 2 header) ================= */
         .entry-row {
             background: linear-gradient(180deg, #f7fafd 0%, #eef3f9 100%);
             border: 1px solid #dbe6f2;
@@ -131,20 +118,6 @@
             padding: 16px 14px 12px 14px;
             margin-bottom: 14px;
             box-shadow: 0 1px 3px rgba(31, 78, 120, 0.06);
-        }
-        .entry-row .form-label {
-            color: #495057;
-            margin-bottom: 3px;
-        }
-        .entry-row .form-control,
-        .entry-row .form-select {
-            border: 1px solid #d3dfec;
-            transition: box-shadow 0.15s ease-in-out, border-color 0.15s ease-in-out;
-        }
-        .entry-row .form-control:focus,
-        .entry-row .form-select:focus {
-            border-color: #1f4e78;
-            box-shadow: 0 0 0 0.15rem rgba(31, 78, 120, 0.15);
         }
 
         .form-label.small.fw-bold {
@@ -162,19 +135,6 @@
             font-weight: 500;
             text-transform: none;
             color: #8a97a6;
-        }
-
-        /* ================= SUMMARY BOX ================= */
-        .summary-box .input-group-text {
-            background-color: #eef2f7;
-            color: #1f4e78;
-        }
-        .summary-box .input-group-text.grand-total {
-            background-color: #1f4e78 !important;
-            color: #fff !important;
-        }
-        .summary-box .form-control {
-            font-weight: 600;
         }
 
         /* Select2 - rounded modern textbox look, no arrow */
@@ -273,90 +233,10 @@
             margin-top: 8px;
         }
 
-        /* ================= REFRESH ICON BUTTON ================= */
-        .refresh-icon-btn {
-            width: 34px;
-            min-width: 34px;
-            height: 34px;
-            margin-left: 6px;
-            border-radius: 8px !important;
-            background-color: #eaf2fa !important;
-            color: #1f4e78 !important;
-            border: 1px solid #cfe0f0 !important;
-            transition: all 0.2s ease-in-out;
-            flex-shrink: 0;
-        }
-        .refresh-icon-btn:hover {
-            background-color: #1f4e78 !important;
-            color: #fff !important;
-            transform: rotate(90deg);
-        }
-
-        .entry-row .d-flex,
-        .col-md-3 > .d-flex {
-            flex-wrap: nowrap;
-        }
-        .d-flex .select2-container,
-        .d-flex select.form-select {
-            min-width: 0;
-            flex: 1 1 auto;
-        }
-
-        .add-variant-btn {
-            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
-            border: none;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            box-shadow: 0 2px 6px rgba(40, 167, 69, 0.35);
-            transition: all 0.2s ease-in-out;
-        }
-        .add-variant-btn:hover {
-            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.45);
-            transform: translateY(-1px);
-        }
-        .variant-grid-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #1f4e78;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin: 4px 0 10px 0;
-        }
         @media (max-width: 575.98px) {
             .entry-row {
                 padding: 12px 8px 8px 8px;
             }
-        }
-
-        .badge-plaintiff { background: #0d6efd; }
-        .badge-defendant { background: #dc3545; }
-        .badge-witness { background: #6c757d; }
-
-        .status-box {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-left: 4px solid #0d3b66;
-            border-radius: 6px;
-            padding: 14px 16px;
-            height: 100%;
-        }
-        .status-label {
-            display: block;
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: #495057;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-        .status-select {
-            font-weight: 500;
-            border-radius: 4px;
-        }
-        .auto-style1 {
-            font-weight: bold;
-            font-size: 18px;
         }
 
         /* ================= SELECTED CLIENT PILL ================= */
@@ -384,68 +264,14 @@
     </style>
 
     <script type="text/javascript">
-        // =====================================================================
-        // PANEL (List / Form) SWITCHING — with state persisted in sessionStorage
-        // =====================================================================
-        function applyPanel(panelId) {
-            document.querySelectorAll('.panel').forEach(function (p) {
-                p.classList.remove('active');
-            });
-            var el = document.getElementById(panelId);
-            if (el) { el.classList.add('active'); }
-        }
-
-        function showPanel(panelId) {
-            applyPanel(panelId);
-            try { sessionStorage.setItem('case_panel', panelId); } catch (e) { }
-        }
-
-        function restoreUIState() {
-            try {
-                var panel = sessionStorage.getItem('case_panel') || 'pnlList';
-                applyPanel(panel);
-
-                var scrollY = sessionStorage.getItem('case_scrollY');
-                if (scrollY !== null) {
-                    setTimeout(function () {
-                        window.scrollTo(0, parseInt(scrollY, 10) || 0);
-                    }, 0);
-                }
-            } catch (e) { }
-        }
-
-        var _caseScrollSaveTimer = null;
-        window.addEventListener('scroll', function () {
-            if (_caseScrollSaveTimer) { clearTimeout(_caseScrollSaveTimer); }
-            _caseScrollSaveTimer = setTimeout(function () {
-                try { sessionStorage.setItem('case_scrollY', window.scrollY); } catch (e) { }
-            }, 150);
-        });
-
-        function calculateGrandTotal() {
-            var totalFee = parseFloat(document.getElementById('<%= txtTotalFee.ClientID %>').value) || 0;
-            var courtExp = parseFloat(document.getElementById('<%= txtCourtExpense.ClientID %>').value) || 0;
-            var otherExp = parseFloat(document.getElementById('<%= txtOtherExpense.ClientID %>').value) || 0;
-            var vatPercent = parseFloat(document.getElementById('<%= txtVat.ClientID %>').value) || 0;
-
-            var subTotal = totalFee + courtExp + otherExp;
-            var vatAmount = subTotal * (vatPercent / 100);
-            var grandTotal = subTotal + vatAmount;
-
-            document.getElementById('<%= txtSubTotalAmount.ClientID %>').value = subTotal.toFixed(2);
-            document.getElementById('<%= txtGrandTotalAmount.ClientID %>').value = grandTotal.toFixed(2);
-        }
-
         $(document).ready(function () {
             initializeSelect2();
             initializeAutocompleteFields();
-            restoreUIState();
         });
 
         function pageLoad(sender, args) {
             initializeSelect2();
             initializeAutocompleteFields();
-            restoreUIState();
         }
 
         function initializeSelect2() {
@@ -459,28 +285,8 @@
                     });
                 }
             });
-        }
+}
 
-        // =====================================================================
-        // AUTOCOMPLETE (Client / Court Name / Advocate / Case Type)
-        // =====================================================================
-        var _acDebounceTimer = null;
-
-        function initializeAutocompleteFields() {
-            // Client search — form panel (new case client picker)
-            bindAutocomplete('<%= txtClientName.ClientID %>', '<%= lstClientSuggest.ClientID %>', 'GetClientSuggestions', onClientSuggestionPicked);
-
-            // Client search — list filter panel
-            bindAutocomplete('<%= txtFilterClientName.ClientID %>', '<%= lstFilterClientSuggest.ClientID %>', 'GetClientSuggestions');
-
-            bindAutocomplete('<%= txtCourtName.ClientID %>', '<%= lstCourtSuggest.ClientID %>', 'GetCourtSuggestions');
-            bindAutocomplete('<%= txtAdvocate.ClientID %>', '<%= lstAdvocateSuggest.ClientID %>', 'GetAdvocateSuggestions');
-            bindAutocomplete('<%= txtOppositeCounsel.ClientID %>', '<%= lstOppositeCounselSuggest.ClientID %>', 'GetAdvocateSuggestions');
-        }
-
-        // Called when the user picks an existing client from the suggestion list.
-        // Clears the linked ClientID hidden field whenever the name is typed/edited
-        // manually, and shows/hides the "existing client selected" pill.
         function onClientSuggestionPicked(item) {
             var $hdn = $('#<%= hdnClientID.ClientID %>');
             var $pill = $('#clientSelectedPill');
@@ -488,10 +294,6 @@
             if (item && item.clientId) {
                 $hdn.val(item.clientId);
                 $pill.addClass('show');
-
-                if (item.phone) { $('#<%= txtClientPhone.ClientID %>').val(item.phone); }
-                if (item.address) { $('#<%= txtClientAddress.ClientID %>').val(item.address); }
-                if (item.fatherName) { $('#<%= txtClientFatherName.ClientID %>').val(item.fatherName); }
             } else {
                 $hdn.val('');
                 $pill.removeClass('show');
@@ -587,12 +389,6 @@
             });
         }
 
-        // Each suggestion item can either be a plain string (existing behaviour,
-        // e.g. Court/Advocate name) or an object like:
-        //   { label: "Rahim Uddin", subLabel: "017xxxxxxxx", clientId: 12,
-        //     phone: "017xxxxxxxx", address: "...", email: "...", nid: "..." }
-        // Objects are used for the Client autocomplete so a pick can carry the
-        // ClientID + contact details back to the form.
         function renderSuggestions(items, $list, $input, onPick) {
             $list.empty();
 
@@ -631,10 +427,6 @@
     <form id="form1" runat="server" enctype="multipart/form-data">
         <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePageMethods="true"></asp:ScriptManager>
 
-        <!-- Shared across steps: which Client this Client-Entry / Case-Entry flow is currently
-             tied to. Kept OUTSIDE pnlClientEntry / pnlDetails so its value survives the
-             Client Entry → Case Entry step change (a Panel with Visible="false" does not
-             render its children, so anything only living inside it would be lost). -->
         <asp:HiddenField ID="hdnClientID" runat="server" />
 
         <div class="page-wrapper my-4">
@@ -725,13 +517,13 @@
                                 <ItemStyle Width="4%" />
                             </asp:TemplateField>
 
-                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="12%" />
-                            <asp:BoundField DataField="CaseNoYear" HeaderText="Case No / Year (মামলা নং/সাল)" ItemStyle-Width="9%" />
+                            <asp:BoundField DataField="CaseNo" HeaderText="Case No (মামলা নং)" ItemStyle-Width="9%" />
+                            <asp:BoundField DataField="CaseYear" HeaderText="Year (সাল)" ItemStyle-Width="9%" />
                             <asp:BoundField DataField="CaseType" HeaderText="Case Type (মামলার ধরন)" ItemStyle-Width="8%" />
                             <asp:BoundField DataField="CourtName" HeaderText="Court Name (আদালতের নাম)" ItemStyle-Width="15%" />
-                            <asp:BoundField DataField="Advocate" HeaderText="Lead Advocate (প্রধান আইনজীবী)" ItemStyle-Width="10%" />
+                            <asp:BoundField DataField="District" HeaderText="District (জেলা)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="NextHearingDate" HeaderText="Next Hearing (পরবর্তী শুনানি)" DataFormatString="{0:dd-MM-yyyy}" HtmlEncode="false" ItemStyle-Width="9%" />
-                            <asp:BoundField DataField="Status" HeaderText="Status (অবস্থা)" ItemStyle-Width="7%" />
+                            <%--<asp:BoundField DataField="Status" HeaderText="Status (অবস্থা)" ItemStyle-Width="7%" />--%>
 
                             <asp:TemplateField HeaderText="Action (কার্যক্রম)" ItemStyle-Width="26%">
                                 <ItemTemplate>
@@ -752,68 +544,7 @@
                         </Columns>
                     </asp:GridView>
                 </div>
-            </asp:Panel>
-
-            <!-- ================= 2. CLIENT ENTRY PANEL (STEP 1) ================= -->
-            <!-- One client can have multiple cases, so the client is always looked up
-                 or created FIRST. Only after this step's "Next" button succeeds do we
-                 move on to the actual Case Entry form, already tied to this client. -->
-            <asp:Panel ID="pnlClientEntry" runat="server" Visible="false">
-                <div>
-                    <div class="card shadow-sm">
-                        <div class="card-header card-header-custom text-center py-2 d-flex justify-content-between align-items-center">
-                            <span>Step 1: Client Information (ধাপ ১: ক্লায়েন্ট তথ্য)</span>
-                            <asp:Button ID="btnClientBackToList" runat="server" class="btn btn-light btn-sm text-dark fw-bold" Text="← Back to List (তালিকায় ফিরুন)" CausesValidation="False" OnClick="btnClientBackToList_Click" />
-                        </div>
-                        <div class="card-body p-4">
-                            <asp:UpdatePanel ID="updClientEntry" runat="server">
-                                <ContentTemplate>
-
-                                    <fieldset class="section-box client-box">
-                                        <legend>Client Information (ক্লায়েন্ট তথ্য)</legend>
-                                        <div class="row g-3">
-                                            <div class="col-md-4">
-                                                <label class="form-label small fw-bold req">Client Name (ক্লায়েন্ট নাম)</label>
-                                                <div class="ac-wrapper">
-                                                    <asp:TextBox ID="txtClientName" runat="server" CssClass="form-control form-control-sm"
-                                                        placeholder="Type to search an existing client, or enter a new name" autocomplete="off"></asp:TextBox>
-                                                    <ul id="lstClientSuggest" runat="server" class="ac-suggestion-list"></ul>
-                                                </div>
-                                                <span id="clientSelectedPill" class="client-selected-pill">
-                                                    ✓ Existing client selected
-                                                    <span class="clear-client" onclick="clearSelectedClient()" title="Clear and enter as new client">✕</span>
-                                                </span>
-                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientName"
-                                                    ErrorMessage="Please enter or select the client name" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientStep" />
-                                            </div>
-                                            <div class="col-md-4">
-                                                <label class="form-label small fw-bold">Father's Name (বাবার নাম)</label>
-                                                <asp:TextBox ID="txtClientFatherName" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <label class="form-label small fw-bold req">Client Mobile (ক্লায়েন্ট মোবাইল)</label>
-                                                <asp:TextBox ID="txtClientPhone" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
-                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientPhone"
-                                                    ErrorMessage="Please enter the client's mobile number" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientStep" />
-                                            </div>
-                                            <div class="col-md-12">
-                                                <label class="form-label small fw-bold">Client Address (ক্লায়েন্ট ঠিকানা)</label>
-                                                <asp:TextBox ID="txtClientAddress" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
-                                        </div>
-                                    </fieldset>
-
-                                    <div class="d-flex justify-content-end form-footer-actions">
-                                        <asp:Button ID="btnClientNext" runat="server" CssClass="btn btn-success px-4"
-                                            Text="Next: Case Information → (পরবর্তী: মামলার তথ্য)" ValidationGroup="ClientStep" OnClick="btnClientNext_Click" />
-                                    </div>
-
-                                </ContentTemplate>
-                            </asp:UpdatePanel>
-                        </div>
-                    </div>
-                </div>
-            </asp:Panel>
+            </asp:Panel>         
 
             <!-- ================= 3. CASE ENTRY FORM PANEL (STEP 2) ================= -->
             <asp:Panel ID="pnlDetails" runat="server" Visible="false">
@@ -823,11 +554,7 @@
                             <span>Step 2: Case Entry Form (ধাপ ২: মামলা এন্ট্রি ফরম) — Advocate Chamber ERP</span>
                             <asp:Button ID="Button2" runat="server" class="btn btn-light btn-sm text-dark fw-bold" Text="← Back to List (তালিকায় ফিরুন)" CausesValidation="False" OnClick="Button2_Click" />
                         </div>
-                        <div class="card-body p-4">
-
-                            <!-- Selected client, read-only summary — this case is being created/edited
-                                 UNDER this client (see hdnClientID). "Change Client" sends the user back
-                                 to Step 1 without losing anything already typed on this case. -->
+                        <div class="card-body p-3">
                             <div class="entry-row d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                 <div>
                                     <span class="optional-tag d-block">CLIENT (ক্লায়েন্ট)</span>
@@ -838,8 +565,8 @@
                                         <asp:Label ID="lblSelectedClientPhone" runat="server" Text=""></asp:Label>
                                     </span>
                                 </div>
-                                <asp:LinkButton ID="lnkChangeClient" runat="server" CssClass="btn btn-outline-secondary btn-sm"
-                                    Text="⇆ Change Client (ক্লায়েন্ট পরিবর্তন)" CausesValidation="False" OnClick="lnkChangeClient_Click" />
+                                <%--<asp:LinkButton ID="lnkChangeClient" runat="server" CssClass="btn btn-outline-secondary btn-sm"
+                                    Text="⇆ Change Client (ক্লায়েন্ট পরিবর্তন)" CausesValidation="False" OnClick="lnkChangeClient_Click" />--%>
                             </div>
 
                             <asp:UpdatePanel ID="updFormContent" runat="server">
@@ -852,17 +579,17 @@
                                     <fieldset class="section-box">
                                         <legend>1. Case &amp; Court Information (মামলা ও আদালত তথ্য)</legend>
                                         <div class="row g-3">
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Case No (মামলা নং)</label>
                                                 <asp:TextBox ID="txtCaseNo" runat="server" CssClass="form-control form-control-sm" placeholder="e.g. 125"></asp:TextBox>
                                                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtCaseNo"
                                                     ErrorMessage="Please enter the case number" CssClass="text-danger small" Display="Dynamic" />
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Year (সাল)</label>
                                                 <asp:TextBox ID="txtCaseYear" runat="server" CssClass="form-control form-control-sm" TextMode="Number" placeholder="2026"></asp:TextBox>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Case Type (মামলার ধরন)</label>
                                                 <asp:DropDownList ID="ddlCaseType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
                                                     <asp:ListItem Text="--Select--" Value="0" />
@@ -896,11 +623,11 @@
                                                     <ul id="lstCourtSuggest" runat="server" class="ac-suggestion-list"></ul>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold">District (জেলা)</label>
                                                 <asp:TextBox ID="txtDistrict" runat="server" CssClass="form-control form-control-sm" placeholder="Dhaka"></asp:TextBox>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold">Court Type (আদালতের ধরন)</label>
                                                 <asp:DropDownList ID="ddlCourtType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
                                                     <asp:ListItem Text="--Select--" Value="0" />
@@ -917,281 +644,22 @@
                                                 <label class="form-label small fw-bold">Subject Matter (বিষয়বস্তু)</label>
                                                 <asp:TextBox ID="txtSubject" runat="server" CssClass="form-control form-control-sm" placeholder="e.g. Land dispute, Money recovery"></asp:TextBox>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold">Filing Date (দাখিলের তারিখ)</label>
                                                 <asp:TextBox ID="txtFilingDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date"></asp:TextBox>
                                             </div>
 
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold">Claim Amount (দাবির পরিমাণ)</label>
                                                 <asp:TextBox ID="txtClaimAmount" runat="server" CssClass="form-control form-control-sm" TextMode="Number" placeholder="Amount"></asp:TextBox>
                                             </div>
-                                        </div>
-                                    </fieldset>
-
-                                    <!-- ============ SECTION 3: PARTIES ============ -->
-                                    <fieldset class="section-box">
-                                        <legend>2. Parties Information (পক্ষগণের তথ্য)</legend>
-
-                                        <div class="row g-3 mb-2">
-                                            <div class="col-md-6">
-                                                <label class="form-label small fw-bold">Opposite Party's Counsel Name (বিপক্ষের আইনজীবীর নাম)</label>
-                                                <div class="ac-wrapper">
-                                                    <asp:TextBox ID="txtOppositeCounsel" runat="server" CssClass="form-control form-control-sm" autocomplete="off"></asp:TextBox>
-                                                    <ul id="lstOppositeCounselSuggest" runat="server" class="ac-suggestion-list"></ul>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label class="form-label small fw-bold">Opposite Counsel Phone (বিপক্ষের আইনজীবীর ফোন)</label>
-                                                <asp:TextBox ID="txtOppositeCounselPhone" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
-                                        </div>
-
-                                        <asp:UpdatePanel ID="UpdatePanelPartyEntry" runat="server" UpdateMode="Always">
-                                            <ContentTemplate>
-                                                <div class="row g-2 align-items-end entry-row">
-                                                    <div class="col-md-2">
-                                                        <label class="form-label small fw-bold">Type (ধরন)</label>
-                                                        <asp:DropDownList ID="ddlPartyType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
-                                                            <asp:ListItem Text="Plaintiff" Value="Plaintiff" />
-                                                            <asp:ListItem Text="Defendant" Value="Defendant" />
-                                                            <asp:ListItem Text="Witness" Value="Witness" />
-                                                        </asp:DropDownList>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label class="form-label small fw-bold">Name (নাম)</label>
-                                                        <asp:TextBox ID="txtPartyName" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                                    </div>
-                                                    <div class="col-md-2">
-                                                        <label class="form-label small fw-bold">Phone (ফোন)</label>
-                                                        <asp:TextBox ID="txtPartyPhone" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                                    </div>
-                                                    <div class="col-md-2">
-                                                        <label class="form-label small fw-bold">NID (এনআইডি)</label>
-                                                        <asp:TextBox ID="txtPartyNid" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                                    </div>
-                                                    <div class="col-md-2">
-                                                        <label class="form-label small fw-bold">Address (ঠিকানা)</label>
-                                                        <asp:TextBox ID="txtPartyAddress" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                                    </div>
-                                                    <div class="col-md-1">
-                                                        <asp:Button ID="btnAddParty" runat="server" CssClass="btn add-variant-btn btn-sm w-100 text-white" Text="+ Add" OnClick="btnAddParty_Click" />
-                                                    </div>
-                                                </div>
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
-
-                                        <div class="variant-grid-title">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM1 3h14V2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1z"/></svg>
-                                            Added Parties List (যুক্ত পক্ষগণের তালিকা)
-                                        </div>
-                                        <div class="table-responsive mt-2">
-                                            <asp:UpdatePanel ID="UpdatePanelPartyList" runat="server" UpdateMode="Always">
-                                                <ContentTemplate>
-                                                    <asp:GridView ID="gvParties" runat="server" CssClass="table table-bordered table-striped table-sm text-center align-middle"
-                                                        AutoGenerateColumns="False" DataKeyNames="PartyID" EmptyDataText="No party has been added yet."
-                                                        OnRowCommand="gvParties_RowCommand">
-                                                        <HeaderStyle CssClass="table-dark-custom" />
-                                                        <Columns>
-                                                            <asp:TemplateField HeaderText="Type (ধরন)">
-                                                                <ItemTemplate>
-                                                                    <span class='badge <%# Eval("Type").ToString() == "Plaintiff" ? "badge-plaintiff" : (Eval("Type").ToString() == "Defendant" ? "badge-defendant" : "badge-witness") %>'>
-                                                                        <%# Eval("Type") %>
-                                                                    </span>
-                                                                </ItemTemplate>
-                                                            </asp:TemplateField>
-                                                            <asp:BoundField DataField="Name" HeaderText="Name (নাম)" />
-                                                            <asp:TemplateField HeaderText="Phone (ফোন)">
-                                                                <ItemTemplate>
-                                                                    <asp:TextBox ID="txtGridPhone" runat="server" CssClass="form-control form-control-sm text-center" Text='<%# Eval("Phone") %>'></asp:TextBox>
-                                                                </ItemTemplate>
-                                                            </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="NID (এনআইডি)">
-                                                                <ItemTemplate>
-                                                                    <asp:TextBox ID="txtGridNid" runat="server" CssClass="form-control form-control-sm text-center" Text='<%# Eval("Nid") %>'></asp:TextBox>
-                                                                </ItemTemplate>
-                                                            </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Address (ঠিকানা)">
-                                                                <ItemTemplate>
-                                                                    <asp:TextBox ID="txtGridAddress" runat="server" CssClass="form-control form-control-sm text-center" Text='<%# Eval("Address") %>'></asp:TextBox>
-                                                                </ItemTemplate>
-                                                            </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Action (কার্যক্রম)">
-                                                                <ItemTemplate>
-                                                                    <asp:LinkButton ID="lnkRemoveParty" runat="server" CommandName="RemoveParty" CommandArgument='<%# Container.DataItemIndex %>'
-                                                                        CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Are you sure you want to delete this?');">✕</asp:LinkButton>
-                                                                </ItemTemplate>
-                                                            </asp:TemplateField>
-                                                        </Columns>
-                                                    </asp:GridView>
-                                                </ContentTemplate>
-                                            </asp:UpdatePanel>
-                                        </div>
-                                    </fieldset>
-
-                                    <!-- ============ SECTION 4: ADVOCATE & DATES ============ -->
-                                    <fieldset class="section-box">
-                                        <legend>3. Assigned Advocate &amp; Dates (নিযুক্ত আইনজীবী ও তারিখ)</legend>
-                                        <div class="row g-3">
+                                            
                                             <div class="col-md-3">
-                                                <label class="form-label small fw-bold req">Lead Advocate (প্রধান আইনজীবী)</label>
-                                                <div class="ac-wrapper">
-                                                    <asp:TextBox ID="txtAdvocate" runat="server" CssClass="form-control form-control-sm" autocomplete="off"></asp:TextBox>
-                                                    <ul id="lstAdvocateSuggest" runat="server" class="ac-suggestion-list"></ul>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Junior Advocate (জুনিয়র আইনজীবী)</label>
-                                                <asp:TextBox ID="txtJuniorAdvocate" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Paralegal / Clerk (প্যারালিগ্যাল/কেরানি)</label>
-                                                <asp:TextBox ID="txtParalegal" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Case Stage (মামলার পর্যায়)</label>
-                                                <asp:DropDownList ID="ddlStage" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
-                                                    <asp:ListItem Text="--Select--" Value="0" />
-                                                    <asp:ListItem Text="Filing" Value="Filing" />
-                                                    <asp:ListItem Text="Summon / Notice" Value="Summon" />
-                                                    <asp:ListItem Text="Written Statement" Value="WrittenStatement" />
-                                                    <asp:ListItem Text="Framing of Issues" Value="Issues" />
-                                                    <asp:ListItem Text="Evidence" Value="Evidence" />
-                                                    <asp:ListItem Text="Cross Examination" Value="CrossExam" />
-                                                    <asp:ListItem Text="Argument" Value="Argument" />
-                                                    <asp:ListItem Text="Judgment" Value="Judgment" />
-                                                </asp:DropDownList>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Next Hearing Date (পরবর্তী শুনানির তারিখ)</label>
-                                                <asp:TextBox ID="txtNextDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Reminder (রিমাইন্ডার)</label>
-                                                <asp:DropDownList ID="ddlReminder" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
-                                                    <asp:ListItem Text="No" Value="No" />
-                                                    <asp:ListItem Text="1 Day Before (SMS)" Value="1Day" />
-                                                    <asp:ListItem Text="3 Days Before (SMS)" Value="3Day" />
-                                                    <asp:ListItem Text="7 Days Before (SMS+Email)" Value="7Day" />
-                                                </asp:DropDownList>
+                                                <label class="form-label small fw-bold">Next Hearing (পরবর্তী শুনানি)</label>
+                                                <asp:TextBox ID="txtNextHearingDate" runat="server" CssClass="form-control form-control-sm" TextMode="date" placeholder="Amount"></asp:TextBox>
                                             </div>
                                         </div>
                                     </fieldset>
-
-                                    <!-- ============ SECTION 5: FEES & BILLING ============ -->
-                                    <fieldset class="section-box">
-                                        <legend>4. Fees &amp; Billing (ফি ও বিলিং)</legend>
-                                        <div class="row g-3">
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Fee Type (ফি এর ধরন)</label>
-                                                <asp:DropDownList ID="ddlFeeType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
-                                                    <asp:ListItem Text="Fixed" Value="Fixed" />
-                                                    <asp:ListItem Text="Hourly" Value="Hourly" />
-                                                    <asp:ListItem Text="Retainer" Value="Retainer" />
-                                                    <asp:ListItem Text="Contingency" Value="Contingency" />
-                                                </asp:DropDownList>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Total Case Fee (৳) (মোট মামলার ফি)</label>
-                                                <asp:TextBox ID="txtTotalFee" runat="server" CssClass="form-control form-control-sm" TextMode="Number" onkeyup="calculateGrandTotal()"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Advance Paid (৳) (অগ্রিম পরিশোধ)</label>
-                                                <asp:TextBox ID="txtAdvancePaid" runat="server" CssClass="form-control form-control-sm" TextMode="Number"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Payment Mode (পরিশোধের মাধ্যম)</label>
-                                                <asp:DropDownList ID="ddlPaymentMode" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
-                                                    <asp:ListItem Text="Cash" Value="Cash" />
-                                                    <asp:ListItem Text="bKash" Value="bKash" />
-                                                    <asp:ListItem Text="Nagad" Value="Nagad" />
-                                                    <asp:ListItem Text="Bank Transfer" Value="Bank" />
-                                                    <asp:ListItem Text="Cheque" Value="Cheque" />
-                                                </asp:DropDownList>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Court Fee / Expense (৳) (কোর্ট ফি/খরচ)</label>
-                                                <asp:TextBox ID="txtCourtExpense" runat="server" CssClass="form-control form-control-sm" TextMode="Number" onkeyup="calculateGrandTotal()"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Other Expenses (৳) (অন্যান্য খরচ)</label>
-                                                <asp:TextBox ID="txtOtherExpense" runat="server" CssClass="form-control form-control-sm" TextMode="Number" onkeyup="calculateGrandTotal()"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">VAT / Tax (%) (ভ্যাট/কর)</label>
-                                                <asp:TextBox ID="txtVat" runat="server" CssClass="form-control form-control-sm" TextMode="Number" placeholder="0" onkeyup="calculateGrandTotal()"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Receipt No (রশিদ নং)</label>
-                                                <asp:TextBox ID="txtReceiptNo" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
-                                        </div>
-
-                                        <div class="row justify-content-between align-items-start mt-3">
-                                            <!-- LEFT SIDE: Status Box -->
-                                            <div class="col-md-4">
-                                                <div class="status-box">
-                                                    <label class="status-label">Case Status (মামলার অবস্থা)</label>
-                                                    <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select form-select-sm status-select">
-                                                        <asp:ListItem Text="Active" Value="Active" />
-                                                        <asp:ListItem Text="Stayed" Value="Stayed" />
-                                                        <asp:ListItem Text="Disposed" Value="Disposed" />
-                                                        <asp:ListItem Text="Withdrawn" Value="Withdrawn" />
-                                                        <asp:ListItem Text="Appealed" Value="Appealed" />
-                                                    </asp:DropDownList>
-                                                </div>
-                                            </div>
-
-                                            <!-- RIGHT SIDE: Totals Summary -->
-                                            <div class="col-md-4 summary-box">
-                                                <div class="input-group input-group-sm mb-2">
-                                                    <span class="input-group-text fw-bold w-50">Sub Total (উপ-মোট)</span>
-                                                    <asp:TextBox ID="txtSubTotalAmount" runat="server" CssClass="form-control text-end" Text="0.00" ReadOnly="true"></asp:TextBox>
-                                                </div>
-                                                <div class="input-group input-group-sm">
-                                                    <span class="input-group-text fw-bold w-50 grand-total">Grand Total (সর্বমোট)</span>
-                                                    <asp:TextBox ID="txtGrandTotalAmount" runat="server" CssClass="form-control text-end fw-bold" Text="0.00" ReadOnly="true"></asp:TextBox>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </fieldset>
-
-                                    <!-- ============ SECTION 6: DOCUMENTS & NOTES ============ -->
-                                    <fieldset class="section-box">
-                                        <legend>5. Notes and Documents (নোট ও ডকুমেন্ট)</legend>
-                                        <div class="row g-3">
-                                            <div class="col-md-12">
-                                                <label class="form-label small fw-bold">Brief Description / Last Order Notes (সংক্ষিপ্ত বিবরণ/সর্বশেষ আদেশের নোট)</label>
-                                                <asp:TextBox ID="txtDescription" runat="server" CssClass="form-control form-control-sm"
-                                                    TextMode="MultiLine" Rows="4" placeholder="Detailed notes about the case..."></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <label class="form-label small fw-bold">To-Do (করণীয়)</label>
-                                                <asp:TextBox ID="txtTodo" runat="server" CssClass="form-control form-control-sm"
-                                                    TextMode="MultiLine" Rows="2" placeholder="Next steps..."></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label class="form-label small fw-bold">Document Type (ডকুমেন্টের ধরন)</label>
-                                                <asp:DropDownList ID="ddlDocType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
-                                                    <asp:ListItem Text="--Select--" Value="0" />
-                                                    <asp:ListItem Text="Pleading (Plaint/Written Statement)" Value="Pleading" />
-                                                    <asp:ListItem Text="Power of Attorney" Value="Power" />
-                                                    <asp:ListItem Text="Affidavit" Value="Affidavit" />
-                                                    <asp:ListItem Text="Order Copy" Value="Order" />
-                                                    <asp:ListItem Text="Land / Deed" Value="Deed" />
-                                                    <asp:ListItem Text="Other" Value="Other" />
-                                                </asp:DropDownList>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label class="form-label small fw-bold">Attach Files (multiple files allowed) (ফাইল সংযুক্ত করুন — একাধিক ফাইল করা যাবে)</label>
-                                                <asp:FileUpload ID="fuCaseDoc" runat="server" CssClass="form-control form-control-sm" AllowMultiple="true" />
-                                                <small class="text-muted">PDF / JPG / PNG / DOCX — max 10 MB per file</small>
-                                            </div>
-                                        </div>
-                                    </fieldset>
-
                                 </ContentTemplate>
                             </asp:UpdatePanel>
 
@@ -1200,7 +668,6 @@
                             <div class="d-flex gap-2 form-footer-actions">
                                 <asp:Button ID="btnSave" runat="server" CssClass="btn btn-success px-4" Text="✅ Save &amp; Submit Case (সংরক্ষণ ও জমা দিন)" OnClick="btnSave_Click" />
                                 <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-secondary px-4" Text="Cancel (বাতিল)" CausesValidation="False" OnClick="btnCancel_Click" />
-                                <asp:Button ID="Button3" runat="server" class="btn btn-light btn-sm text-dark fw-bold" Text="← Back to List (তালিকায় ফিরুন)" CausesValidation="False" OnClick="Button2_Click" />
                             </div>
 
                         </div>

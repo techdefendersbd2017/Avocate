@@ -14,27 +14,34 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             if (!IsPostBack)
             {
-                BindClientGrid(); // পেজ প্রথমবার লোড হলে সব ক্লায়েন্ট দেখাবে
+                BindClientGrid(); 
             }
         }
 
         // ================= LIST / SEARCH =================
 
-        private void BindClientGrid(int? clientId = null, string clientName = null, string fatherName = null, string phone = null)
+        private void BindClientGrid()
         {
             SqlConnection con = null;
             try
             {
-                con = conn.openConnection(); // ধরে নিচ্ছি এই মেথড কানেকশনটা খুলেই রিটার্ন করে
+                con = conn.openConnection();
 
-                using (SqlCommand cmd = new SqlCommand("techdefendersbd.Pro_Clients_Search", con))
+                using (SqlCommand cmd = new SqlCommand("Pro_Clients_Search", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.AddWithValue("@ClientID", clientId.HasValue ? (object)clientId.Value : DBNull.Value);
-                    cmd.Parameters.AddWithValue("@ClientName", string.IsNullOrEmpty(clientName) ? (object)DBNull.Value : clientName);
-                    cmd.Parameters.AddWithValue("@FatherName", string.IsNullOrEmpty(fatherName) ? (object)DBNull.Value : fatherName);
-                    cmd.Parameters.AddWithValue("@Phone", string.IsNullOrEmpty(phone) ? (object)DBNull.Value : phone);
+                    // ClientID ফিল্টার নেই, তাই DBNull পাঠানো হলো
+                    cmd.Parameters.AddWithValue("@ClientID", DBNull.Value);
+
+                    cmd.Parameters.AddWithValue("@ClientName",
+                        string.IsNullOrWhiteSpace(txtFilterClientName.Text) ? (object)DBNull.Value : txtFilterClientName.Text.Trim());
+
+                    cmd.Parameters.AddWithValue("@FatherName",
+                        string.IsNullOrWhiteSpace(txtFilterFatherName.Text) ? (object)DBNull.Value : txtFilterFatherName.Text.Trim());
+
+                    cmd.Parameters.AddWithValue("@Phone",
+                        string.IsNullOrWhiteSpace(txtFilterClientPhone.Text) ? (object)DBNull.Value : txtFilterClientPhone.Text.Trim());
 
                     using (SqlDataAdapter sda = new SqlDataAdapter(cmd))
                     {
@@ -59,33 +66,52 @@ namespace Avocate.CaseManagement.CasesInformation
 
         protected void btnShow_Click(object sender, EventArgs e)
         {
-            BindClientGrid(
-                null,
-                txtFilterClientName.Text.Trim(),
-                txtFilterFatherName.Text.Trim(),
-                txtFilterClientPhone.Text.Trim());
+            BindClientGrid();
         }
 
         // ================= GRID ROW ACTIONS =================
 
         protected void gvClientList_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            int clientId = Convert.ToInt32(e.CommandArgument);
-            if (e.CommandName == "EditClient")
-            {
-                LoadClientIntoForm(clientId);
-                pnlList.Visible = false;
-                pnlDetails.Visible = true;
-            }
-            else if (e.CommandName == "DeleteClient")
+            if (!int.TryParse(e.CommandArgument?.ToString(), out int clientId))
             {
                 lblMsg.ForeColor = System.Drawing.Color.Red;
-                lblMsg.Text = "Delete এখনো বাস্তবায়ন করা হয়নি।";
+                lblMsg.Text = "অবৈধ Client ID।";
+                return;
             }
-            else if (e.CommandName == "AddCaseForClient")
+
+            switch (e.CommandName)
             {
-                Response.Redirect("CaseEntry.aspx?ClientID=" + clientId, false);
+                case "EditClient":
+                    LoadClientIntoForm(clientId);
+                    pnlList.Visible = false;
+                    pnlDetails.Visible = true;
+                    break;
+
+                case "DeleteClient":
+                    lblMsg.ForeColor = System.Drawing.Color.Red;
+                    lblMsg.Text = "Delete এখনো বাস্তবায়ন করা হয়নি।";
+                    break;
+
+                case "AddCaseForClient":
+                    Response.Redirect("CaseEntry.aspx?ClientID=" + clientId + "&Mode=Add", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    break;
+
+                case "EditCase":
+                    Response.Redirect("CaseEntry.aspx?ClientID=" + clientId + "&Mode=View", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    break;
+
+                //case "CaseView":
+                //    {
+                //        string url = "CaseReport.aspx?ClientID=" + clientId +;
+                //        string script = "window.open('" + url + "', '_blank');";
+                //        ClientScript.RegisterStartupScript(this.GetType(), "openReportTab", script, true);
+                //    }
+                //    break;
             }
+
         }
 
         // ================= ADD / EDIT FORM =================
@@ -99,13 +125,23 @@ namespace Avocate.CaseManagement.CasesInformation
 
         private void ClearClientForm()
         {
-            hdnClientID.Value = "";
-            txtCliantID.Text = "";
-            txtClientName.Text = "";
-            txtClientFatherName.Text = "";
-            txtClientPhone.Text = "";
-            txtClientAddress.Text = "";
-            lblMsg.Text = "";
+            // Clear all text boxes inside the client form
+            txtCliantID.Text = string.Empty;
+            txtClientName.Text = string.Empty;
+            txtClientNameBangla.Text = string.Empty;
+            txtClientFatherName.Text = string.Empty;
+            txtClientFatherNameBangla.Text = string.Empty;
+            txtClientMother.Text = string.Empty;
+            txtClientMotherBangla.Text = string.Empty;
+            txtClientPhone.Text = string.Empty;
+            txtClientPhone2.Text = string.Empty;
+            txtClientPhone3.Text = string.Empty;
+            txtClientPhone4.Text = string.Empty;
+            txtClientPhone5.Text = string.Empty;
+            txtClientAddress.Text = string.Empty;
+            txtClientAddressBangla.Text = string.Empty;
+            txtParmanetAddress.Text = string.Empty;
+            txtParmanetAddressBangla.Text = string.Empty;
         }
 
         private void LoadClientIntoForm(int clientId)
@@ -131,26 +167,53 @@ namespace Avocate.CaseManagement.CasesInformation
                         if (dt.Rows.Count > 0)
                         {
                             DataRow row = dt.Rows[0];
+
                             hdnClientID.Value = row["ClientID"].ToString();
-                            txtCliantID.Text = row["ClientID"].ToString(); // ফর্মে ID দেখানোর জন্য যোগ করা হয়েছে
+                            txtCliantID.Text = row["ClientID"].ToString();
                             txtClientName.Text = row["ClientName"].ToString();
-                            txtClientFatherName.Text = row["FatherName"].ToString();
-                            txtClientPhone.Text = row["Phone"].ToString();
-                            txtClientAddress.Text = row["Address"].ToString();
+
+                            SetIfExists(dt, row, "ClientNameBangla", txtClientNameBangla);
+                            SetIfExists(dt, row, "FatherName", txtClientFatherName);
+                            SetIfExists(dt, row, "FatherNameBangla", txtClientFatherNameBangla);
+                            SetIfExists(dt, row, "MotherName", txtClientMother);
+                            SetIfExists(dt, row, "MotherNameBangla", txtClientMotherBangla);
+                            SetIfExists(dt, row, "Phone", txtClientPhone);
+                            SetIfExists(dt, row, "Phone2", txtClientPhone2);
+                            SetIfExists(dt, row, "Phone3", txtClientPhone3);
+                            SetIfExists(dt, row, "Phone4", txtClientPhone4);
+                            SetIfExists(dt, row, "Phone5", txtClientPhone5);
+                            SetIfExists(dt, row, "Address", txtClientAddress);
+                            SetIfExists(dt, row, "AddressBangla", txtClientAddressBangla);
+                            SetIfExists(dt, row, "PermanentAddress", txtParmanetAddress);
+                            SetIfExists(dt, row, "PermanentAddressBangla", txtParmanetAddressBangla);
+                        }
+                        else
+                        {
+                            lblMsg.ForeColor = System.Drawing.Color.Red;
+                            lblMsg.Text = "ক্লায়েন্ট খুঁজে পাওয়া যায়নি (ClientID: " + clientId + ")";
                         }
                     }
                 }
-                lblMsg.Text = "";
+                if (string.IsNullOrEmpty(lblMsg.Text)) lblMsg.Text = "";
             }
             catch (Exception ex)
             {
                 lblMsg.ForeColor = System.Drawing.Color.Red;
                 lblMsg.Text = "ক্লায়েন্ট লোড করতে সমস্যা হয়েছে: " + ex.Message;
+
+                // ডিবাগের জন্য সাময়িকভাবে alert দিয়ে দেখুন আসল এরর কী
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "loadErr",
+                    "alert('" + ex.Message.Replace("'", "").Replace("\r", " ").Replace("\n", " ") + "');", true);
             }
             finally
             {
                 if (con != null && con.State != ConnectionState.Closed) con.Close();
             }
+        }
+
+        private void SetIfExists(DataTable dt, DataRow row, string columnName, TextBox target)
+        {
+            if (dt.Columns.Contains(columnName)) target.Text = row[columnName]?.ToString() ?? "";
         }
 
         protected void btnSaveClient_Click(object sender, EventArgs e)
@@ -160,15 +223,45 @@ namespace Avocate.CaseManagement.CasesInformation
             {
                 con = conn.openConnection();
 
-                using (SqlCommand cmd = new SqlCommand("Pro_Clients", con)) // নাম ঠিক করা হয়েছে: Pro_Client -> Pro_Clients
+                using (SqlCommand cmd = new SqlCommand("Pro_Clients", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@ClientID", txtCliantID.Text.Trim());
+
+                    // ClientID: নতুন হলে DBNull, এডিট হলে int
+                    if (string.IsNullOrWhiteSpace(hdnClientID.Value) || hdnClientID.Value.Trim() == "0")
+                        cmd.Parameters.AddWithValue("@ClientID", DBNull.Value);
+                    else
+                        cmd.Parameters.AddWithValue("@ClientID", Convert.ToInt32(hdnClientID.Value.Trim()));
+
                     cmd.Parameters.AddWithValue("@ClientName", txtClientName.Text.Trim());
+                    cmd.Parameters.AddWithValue("@ClientNameBangla", string.IsNullOrEmpty(txtClientNameBangla.Text) ? (object)DBNull.Value : txtClientNameBangla.Text.Trim());
+
                     cmd.Parameters.AddWithValue("@FatherName", string.IsNullOrEmpty(txtClientFatherName.Text) ? (object)DBNull.Value : txtClientFatherName.Text.Trim());
+                    cmd.Parameters.AddWithValue("@FatherNameBangla", string.IsNullOrEmpty(txtClientFatherNameBangla.Text) ? (object)DBNull.Value : txtClientFatherNameBangla.Text.Trim());
+
+                    cmd.Parameters.AddWithValue("@MotherName", string.IsNullOrEmpty(txtClientMother.Text) ? (object)DBNull.Value : txtClientMother.Text.Trim());
+                    cmd.Parameters.AddWithValue("@MotherNameBangla", string.IsNullOrEmpty(txtClientMotherBangla.Text) ? (object)DBNull.Value : txtClientMotherBangla.Text.Trim());
+
                     cmd.Parameters.AddWithValue("@Phone", txtClientPhone.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Phone2", string.IsNullOrEmpty(txtClientPhone2.Text) ? (object)DBNull.Value : txtClientPhone2.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Phone3", string.IsNullOrEmpty(txtClientPhone3.Text) ? (object)DBNull.Value : txtClientPhone3.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Phone4", string.IsNullOrEmpty(txtClientPhone4.Text) ? (object)DBNull.Value : txtClientPhone4.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Phone5", string.IsNullOrEmpty(txtClientPhone5.Text) ? (object)DBNull.Value : txtClientPhone5.Text.Trim());
+
                     cmd.Parameters.AddWithValue("@Address", string.IsNullOrEmpty(txtClientAddress.Text) ? (object)DBNull.Value : txtClientAddress.Text.Trim());
-                    cmd.ExecuteNonQuery();
+                    cmd.Parameters.AddWithValue("@AddressBangla", string.IsNullOrEmpty(txtClientAddressBangla.Text) ? (object)DBNull.Value : txtClientAddressBangla.Text.Trim());
+
+                    cmd.Parameters.AddWithValue("@PermanentAddress", string.IsNullOrEmpty(txtParmanetAddress.Text) ? (object)DBNull.Value : txtParmanetAddress.Text.Trim());
+                    cmd.Parameters.AddWithValue("@PermanentAddressBangla", string.IsNullOrEmpty(txtParmanetAddressBangla.Text) ? (object)DBNull.Value : txtParmanetAddressBangla.Text.Trim());
+
+                    // Insert হলে SP নতুন ClientID রিটার্ন করে (SELECT SCOPE_IDENTITY())
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        hdnClientID.Value = result.ToString();
+                        txtCliantID.Text = result.ToString();
+                    }
                 }
 
                 lblMsg.ForeColor = System.Drawing.Color.Green;
@@ -189,6 +282,7 @@ namespace Avocate.CaseManagement.CasesInformation
 
             pnlDetails.Visible = false;
             pnlList.Visible = true;
+            BindClientGrid();
         }
 
         protected void btnBackToList_Click(object sender, EventArgs e)
