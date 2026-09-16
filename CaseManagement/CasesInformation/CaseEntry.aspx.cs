@@ -21,6 +21,7 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             if (!IsPostBack)
             {
+                LoadCaseTypes();
                 showCase();
                 string clientIdParam = Request.QueryString["ClientID"];
                 string mode = Request.QueryString["Mode"];
@@ -56,6 +57,42 @@ namespace Avocate.CaseManagement.CasesInformation
                     pnlDetails.Visible = false;
                     BindCaseGrid(null);
                 }
+            }
+        }
+        private void LoadCaseTypes()
+        {
+            try
+            {
+                con = conn.openConnection();
+                string query = "SELECT * FROM CaseTypes ORDER BY TypeName";
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    // --- Filter dropdown (list panel) ---
+                    ddlFilterCaseType.DataSource = dt;
+                    ddlFilterCaseType.DataTextField = "TypeName";
+                    ddlFilterCaseType.DataValueField = "Id";
+                    ddlFilterCaseType.DataBind();
+                    ddlFilterCaseType.Items.Insert(0, new ListItem("--All Type--", "0"));
+
+                    // --- Case Entry form dropdown (Add/Edit) ---
+                    ddlCaseType.DataSource = dt;
+                    ddlCaseType.DataTextField = "TypeName";
+                    ddlCaseType.DataValueField = "Id";
+                    ddlCaseType.DataBind();
+                    ddlCaseType.Items.Insert(0, new ListItem("--Select Case Type--", "0"));
+                }
+            }
+            catch (Exception ex)
+            {
+                lblMsg.Text = ex.Message;
+            }
+            finally
+            {
+                if (con != null && con.State == ConnectionState.Open) con.Close();
             }
         }
 

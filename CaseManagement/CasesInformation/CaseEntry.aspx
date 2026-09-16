@@ -462,12 +462,6 @@
                                 <label class="form-label fw-bold">Case Type (মামলার ধরন)</label>
                                 <asp:DropDownList ID="ddlFilterCaseType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
                                     <asp:ListItem Text="--All Type--" Value="0" />
-                                    <asp:ListItem Text="Civil" Value="Civil" />
-                                    <asp:ListItem Text="Criminal" Value="Criminal" />
-                                    <asp:ListItem Text="Writ Petition" Value="Writ" />
-                                    <asp:ListItem Text="Family" Value="Family" />
-                                    <asp:ListItem Text="Company/Commercial" Value="Company" />
-                                    <asp:ListItem Text="Cheque Dishonour" Value="Cheque" />
                                 </asp:DropDownList>
                             </div>
 
@@ -589,6 +583,12 @@
                                                 <label class="form-label small fw-bold req">Year (সাল)</label>
                                                 <asp:TextBox ID="txtCaseYear" runat="server" CssClass="form-control form-control-sm" TextMode="Number" placeholder="2026"></asp:TextBox>
                                             </div>
+                                            
+                                            <div class="col-md-3">
+                                                <label class="form-label small fw-bold">Filing Date (দাখিলের তারিখ)</label>
+                                                <asp:TextBox ID="txtFilingDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date"></asp:TextBox>
+                                            </div>
+
                                             <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Case Type (মামলার ধরন)</label>
                                                 <asp:DropDownList ID="ddlCaseType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
@@ -643,10 +643,6 @@
                                             <div class="col-md-3">
                                                 <label class="form-label small fw-bold">Subject Matter (বিষয়বস্তু)</label>
                                                 <asp:TextBox ID="txtSubject" runat="server" CssClass="form-control form-control-sm" placeholder="e.g. Land dispute, Money recovery"></asp:TextBox>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Filing Date (দাখিলের তারিখ)</label>
-                                                <asp:TextBox ID="txtFilingDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date"></asp:TextBox>
                                             </div>
 
                                             <div class="col-md-3">

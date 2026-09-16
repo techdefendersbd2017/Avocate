@@ -67,6 +67,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="CaseManagement\CasesInformation\AddCaseType.aspx" />
     <Content Include="CaseManagement\CasesInformation\CaseEntry.aspx" />
     <Content Include="CaseManagement\CasesInformation\CaseReport.aspx" />
     <Content Include="CaseManagement\CasesInformation\ClientEntry.aspx" />
@@ -85,6 +86,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CaseManagement\CasesInformation\AddCaseType.aspx.cs">
+      <DependentUpon>AddCaseType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\AddCaseType.aspx.designer.cs">
+      <DependentUpon>AddCaseType.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CaseManagement\CasesInformation\CaseEntry.aspx.cs">
       <DependentUpon>CaseEntry.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

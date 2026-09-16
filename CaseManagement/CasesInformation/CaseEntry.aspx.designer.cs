@@ -222,6 +222,15 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.TextBox txtCaseYear;
 
         /// <summary>
+        /// txtFilingDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtFilingDate;
+
+        /// <summary>
         /// ddlCaseType control.
         /// </summary>
         /// <remarks>
@@ -292,15 +301,6 @@ namespace Avocate.CaseManagement.CasesInformation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtSubject;
-
-        /// <summary>
-        /// txtFilingDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFilingDate;
 
         /// <summary>
         /// txtClaimAmount control.
