@@ -4,10 +4,8 @@
 <html>
 <head runat="server">
     <title>Client Entry</title>
-
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-
     <!-- jQuery -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
@@ -16,7 +14,6 @@
             background-color: #f4f6f9;
             font-size: 14px;
         }
-
         /* ================= FULL WIDTH PAGE LAYOUT ================= */
         .page-wrapper {
             width: 100%;
@@ -31,7 +28,6 @@
                 padding-right: 10px;
             }
         }
-
         /* ================= CARD / HEADER ================= */
         .card-header-custom {
             background: linear-gradient(135deg, #1f4e78 0%, #2c6ca3 100%);
@@ -129,7 +125,6 @@
             border-radius: 12px;
             padding: 4px 10px;
         }
-
         /* ================= CLIENT PHOTO ================= */
         .client-photo-box {
             display: flex;
@@ -153,45 +148,6 @@
             border: 1px solid #dee2e6;
         }
     </style>
-
-    <%--<script type="text/javascript">
-        // Simple panel persistence across postbacks (list <-> form), matching CaseEntry.aspx
-        function restoreUIState() {
-            try {
-                var scrollY = sessionStorage.getItem('client_scrollY');
-                if (scrollY !== null) {
-                    setTimeout(function () { window.scrollTo(0, parseInt(scrollY, 10) || 0); }, 0);
-                }
-            } catch (e) { }
-        }
-
-        var _clientScrollSaveTimer = null;
-        window.addEventListener('scroll', function () {
-            if (_clientScrollSaveTimer) { clearTimeout(_clientScrollSaveTimer); }
-            _clientScrollSaveTimer = setTimeout(function () {
-                try { sessionStorage.setItem('client_scrollY', window.scrollY); } catch (e) { }
-            }, 150);
-        });
-
-        // Uses plain JS instead of $(document).ready() so this still works
-        // even if the jQuery CDN fails to load (offline/blocked network).
-        document.addEventListener('DOMContentLoaded', function () { restoreUIState(); });
-
-        // pageLoad is a reserved function name picked up automatically by
-        // Microsoft Ajax (ScriptManager) after every full AND partial (UpdatePanel) postback.
-        function pageLoad(sender, args) { restoreUIState(); }
-
-        // Preview selected photo instantly before postback
-        function previewClientPhoto(input, imgId) {
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    document.getElementById(imgId).src = e.target.result;
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>--%>
 </head>
 <body>
     <form id="form1" runat="server">
