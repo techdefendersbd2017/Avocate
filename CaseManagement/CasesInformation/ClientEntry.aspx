@@ -148,6 +148,32 @@
             border: 1px solid #dee2e6;
         }
     </style>
+    <!-- jQuery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<!-- Client Photo Preview -->
+<%--<script>
+    function previewClientPhoto(input, imgId) {
+        // প্রথমে ID দিয়ে খোঁজে, না পেলে একই বক্সের ভেতরের ছবিটা নেয়
+        var img = document.getElementById(imgId);
+        if (!img) {
+            var box = input.closest('.client-photo-box');
+            img = box ? box.querySelector('img.client-photo-preview') : null;
+        }
+        if (!img) return;
+
+        if (input.files && input.files[0]) {
+            var file = input.files[0];
+            if (!/^image\//.test(file.type)) return; // শুধু ইমেজ ফাইল
+
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+</script>--%>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -255,13 +281,19 @@
                                     <fieldset class="section-box client-box">
                                         <legend>Client Information (ক্লায়েন্ট তথ্য)</legend>
                                         <div class="row g-3">
-
                                             <div class="col-md-1">
                                                 <label class="form-label small fw-bold">Cliant ID</label>
                                                 <asp:TextBox ID="txtCliantID" runat="server" ReadOnly="true" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
 
                                             <div class="col-md-2">
+                                                <label class="form-label small fw-bold req">File No (ফাইল নং)</label>
+                                                <asp:TextBox ID="txtFileNo" runat="server" CssClass="form-control form-control-sm" placeholder="File No"></asp:TextBox>
+                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtFileNo"
+                                                    ErrorMessage="Please enter the File" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
+                                            </div>
+
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Client Name English (ক্লায়েন্ট নাম)</label>
                                                 <asp:TextBox ID="txtClientName" runat="server" CssClass="form-control form-control-sm" placeholder="Full name"></asp:TextBox>
                                                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientName"
@@ -359,7 +391,6 @@
                                                         ValidationGroup="ClientForm" />
                                                 </div>
                                             </div>
-
                                         </div>
                                     </fieldset>
 
@@ -375,7 +406,6 @@
                                     <asp:PostBackTrigger ControlID="btnCancel" />
                                 </Triggers>
                             </asp:UpdatePanel>
-
                         </div>
                     </div>
                 </div>

@@ -18,6 +18,7 @@ namespace Avocate.CaseManagement.CasesInformation
 
         private static readonly string ApiUrl = ConfigurationManager.AppSettings["AlphaSmsApiUrl"] ?? "https://api.sms.net.bd/sendsms";
         private static readonly string ApiKey = ConfigurationManager.AppSettings["AlphaSmsApiKey"] ?? "ux7G3nB3x9LU4LzOiDT1Jbday7LynZmKCSjxKpWt";
+        private static readonly string BalanceApiUrl = ConfigurationManager.AppSettings["AlphaSmsBalanceApiUrl"] ?? "https://api.sms.net.bd/user/balance/";
         private static readonly HttpClient client = new HttpClient();
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -170,6 +171,93 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             showCase();
         }
+
+        /// <summary>
+        /// Alpha SMS একাউন্টের বর্তমান ব্যালেন্স চেক করে এবং lblBalance-এ দেখায়।
+        /// </summary>
+        protected async void btnCheckBalance_Click(object sender, EventArgs e)
+        {
+            var result = await GetBalanceAsync();
+            if (result.Success)
+            {
+                lblBalance.Text = $"বর্তমান ব্যালেন্স: {result.Balance} টাকা";
+                lblBalance.ForeColor = System.Drawing.Color.Green;
+            }
+            else
+            {
+                lblBalance.Text = result.Message;
+                lblBalance.ForeColor = System.Drawing.Color.Red;
+            }
+        }
+
+        /// <summary>
+        /// Alpha SMS Balance API-তে HTTP GET রিকোয়েস্ট পাঠিয়ে বর্তমান ব্যালেন্স ফেরত দেয়।
+        /// </summary>
+        private async Task<BalanceResult> GetBalanceAsync()
+        {
+            try
+            {
+                string url = $"{BalanceApiUrl}?api_key={ApiKey}";
+
+                using (HttpResponseMessage response = await client.GetAsync(url))
+                {
+                    string responseBody = await response.Content.ReadAsStringAsync();
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        return new BalanceResult
+                        {
+                            Success = false,
+                            Message = $"HTTP Error {(int)response.StatusCode}: {responseBody}"
+                        };
+                    }
+
+                    // Balance API রেসপন্স: { "error": 0, "msg": "Success", "data": { "balance": "00.0000" } }
+                    dynamic apiResponse = JsonConvert.DeserializeObject(responseBody);
+                    bool isSuccess = apiResponse?.error?.ToString() == "0";
+
+                    if (isSuccess)
+                    {
+                        string balance = apiResponse?.data?.balance?.ToString() ?? "0";
+                        return new BalanceResult { Success = true, Balance = balance };
+                    }
+                    else
+                    {
+                        string apiMessage = apiResponse?.msg?.ToString() ?? responseBody;
+                        return new BalanceResult
+                        {
+                            Success = false,
+                            Message = $"ব্যালেন্স চেক করতে ব্যর্থ। কারণ: {apiMessage}"
+                        };
+                    }
+                }
+            }
+            catch (HttpRequestException httpEx)
+            {
+                return new BalanceResult
+                {
+                    Success = false,
+                    Message = $"নেটওয়ার্ক এরর: {httpEx.Message}"
+                };
+            }
+            catch (TaskCanceledException)
+            {
+                return new BalanceResult
+                {
+                    Success = false,
+                    Message = "রিকোয়েস্ট টাইমআউট হয়েছে। আবার চেষ্টা করুন।"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new BalanceResult
+                {
+                    Success = false,
+                    Message = $"অপ্রত্যাশিত এরর: {ex.Message}"
+                };
+            }
+        }
+
         private void showCase()
         {
             SqlConnection con = null;
@@ -246,6 +334,13 @@ namespace Avocate.CaseManagement.CasesInformation
     public class SmsSendResult
     {
         public bool Success { get; set; }
+        public string Message { get; set; }
+    }
+
+    public class BalanceResult
+    {
+        public bool Success { get; set; }
+        public string Balance { get; set; }
         public string Message { get; set; }
     }
 }

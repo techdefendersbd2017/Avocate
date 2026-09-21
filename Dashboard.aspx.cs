@@ -25,7 +25,7 @@ namespace Avocate
         {
             if (Session["User_ID"] == null)
             {
-                Response.Redirect("~/Default.aspx");
+                Response.Redirect("~/Dashboard.aspx");
                 return;
             }
             User_ID = Session["User_ID"].ToString();
@@ -187,7 +187,7 @@ namespace Avocate
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("Default.aspx");
+            Response.Redirect("Dashboard.aspx");
         }
         private void CloseConnection()
         {

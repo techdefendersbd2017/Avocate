@@ -127,6 +127,7 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             // Clear all text boxes inside the client form
             txtCliantID.Text = string.Empty;
+            txtFileNo.Text = string.Empty;
             txtClientName.Text = string.Empty;
             txtClientNameBangla.Text = string.Empty;
             txtClientFatherName.Text = string.Empty;
@@ -169,6 +170,7 @@ namespace Avocate.CaseManagement.CasesInformation
                             DataRow row = dt.Rows[0];
 
                             hdnClientID.Value = row["ClientID"].ToString();
+                            txtFileNo.Text = row["FileNO"].ToString();
                             txtCliantID.Text = row["ClientID"].ToString();
                             txtClientName.Text = row["ClientName"].ToString();
 
@@ -186,6 +188,22 @@ namespace Avocate.CaseManagement.CasesInformation
                             SetIfExists(dt, row, "AddressBangla", txtClientAddressBangla);
                             SetIfExists(dt, row, "PermanentAddress", txtParmanetAddress);
                             SetIfExists(dt, row, "PermanentAddressBangla", txtParmanetAddressBangla);
+
+                            // ===== নতুন: ক্লায়েন্টের ছবি লোড =====
+                            imgClientPhotoPreview.ImageUrl = "~/Images/no-photo.png";
+
+                            using (SqlCommand photoCmd = new SqlCommand("SELECT Clients_Photo FROM Clients WHERE ClientID = @ClientID", con))
+                            {
+                                photoCmd.Parameters.AddWithValue("@ClientID", clientId);
+                                object photo = photoCmd.ExecuteScalar();
+
+                                if (photo != null && photo != DBNull.Value)
+                                {
+                                    byte[] bytes = (byte[])photo;
+                                    if (bytes.Length > 0)
+                                        imgClientPhotoPreview.ImageUrl = "data:image/jpeg;base64," + Convert.ToBase64String(bytes);
+                                }
+                            }
                         }
                         else
                         {
@@ -221,6 +239,14 @@ namespace Avocate.CaseManagement.CasesInformation
             SqlConnection con = null;
             try
             {
+                // ছবির সাইজ চেক (সর্বোচ্চ 2 MB)
+                if (fuClientPhoto.HasFile && fuClientPhoto.PostedFile.ContentLength > 2 * 1024 * 1024)
+                {
+                    lblMsg.ForeColor = System.Drawing.Color.Red;
+                    lblMsg.Text = "Photo size must be less than 2 MB";
+                    return;
+                }
+
                 con = conn.openConnection();
 
                 using (SqlCommand cmd = new SqlCommand("Pro_Clients", con))
@@ -254,6 +280,16 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@PermanentAddress", string.IsNullOrEmpty(txtParmanetAddress.Text) ? (object)DBNull.Value : txtParmanetAddress.Text.Trim());
                     cmd.Parameters.AddWithValue("@PermanentAddressBangla", string.IsNullOrEmpty(txtParmanetAddressBangla.Text) ? (object)DBNull.Value : txtParmanetAddressBangla.Text.Trim());
 
+                    // ===== নতুন: File No =====
+                    cmd.Parameters.AddWithValue("@FileNO", txtFileNo.Text.Trim());
+
+                    // ===== নতুন: Client Photo (image column) =====
+                    SqlParameter pPhoto = cmd.Parameters.Add("@Clients_Photo", SqlDbType.Image);
+                    if (fuClientPhoto.HasFile)
+                        pPhoto.Value = fuClientPhoto.FileBytes;
+                    else
+                        pPhoto.Value = DBNull.Value;
+
                     // Insert হলে SP নতুন ClientID রিটার্ন করে (SELECT SCOPE_IDENTITY())
                     object result = cmd.ExecuteScalar();
 
@@ -273,7 +309,7 @@ namespace Avocate.CaseManagement.CasesInformation
             catch (Exception ex)
             {
                 lblMsg.ForeColor = System.Drawing.Color.Red;
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('" + ex.Message + "');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('" + ex.Message.Replace("'", "\\'") + "');", true);
             }
             finally
             {

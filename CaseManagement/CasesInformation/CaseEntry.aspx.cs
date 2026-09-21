@@ -394,7 +394,11 @@ namespace Avocate.CaseManagement.CasesInformation
             else if (e.CommandName == "ReportView")
             {
                 int caseId = Convert.ToInt32(e.CommandArgument);
-                // পরে Report page এ রিডাইরেক্ট করতে পারবেন
+                string url = "CaseReport.aspx?ClientID=" + caseId;
+
+                // নতুন ট্যাবে পেজ ওপেন করার জন্য জাভাস্ক্রিপ্ট স্ক্রিপ্ট রেজিস্টার করা
+                string script = "window.open('" + url + "', '_blank');";
+                ClientScript.RegisterStartupScript(this.GetType(), "OpenWin", script, true);
             }
         }
         private void LoadCaseForEdit(int caseId)
@@ -576,6 +580,7 @@ namespace Avocate.CaseManagement.CasesInformation
             {
                 if (con != null && con.State != ConnectionState.Closed) con.Close();
             }
+            showCase();
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)

@@ -41,12 +41,24 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <h2>Send SMS (Alpha SMS API Demo)</h2>
+        <h2>Send SMS</h2>
 
         <%-- Success / Error ব্যানার --%>
         <asp:Panel ID="pnlMessage" runat="server" Visible="false">
             <asp:Literal ID="litMessage" runat="server" />
         </asp:Panel>
+
+        <%-- ব্যালেন্স চেক --%>
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-3">
+                <asp:Button ID="btnCheckBalance" runat="server" Text="Check Balance (ব্যালেন্স দেখুন)"
+                    CssClass="btn btn-info btn-sm" OnClick="btnCheckBalance_Click" />
+            </div>
+            <div class="col-md-9">
+                <asp:Label ID="lblBalance" runat="server" CssClass="fw-bold" Text=""></asp:Label>
+            </div>
+        </div>
+
 <fieldset class="section-box">
     <div class="row g-3 align-items-end">
         <!-- Client Name (search by client — a client can have multiple cases) -->
@@ -126,7 +138,7 @@
                     <ItemTemplate>
                         <asp:TextBox
                             ID="txtSender"
-                            runat="server"
+                            runat="server" ReadOnly="true"
                             Text='<%# Eval("Phone") %>'
                             placeholder="e.g. 8801XXXXXXXXX"
                             Width="180px" />
@@ -137,7 +149,7 @@
                     <ItemTemplate>
                         <asp:TextBox
                             ID="txtMessage"
-                            runat="server"
+                            runat="server" ReadOnly="true"
                             Text='<%# Eval("MessageText") %>'
                             TextMode="MultiLine"
                             Rows="2"
