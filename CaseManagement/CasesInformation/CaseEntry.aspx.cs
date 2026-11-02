@@ -19,6 +19,12 @@ namespace Avocate.CaseManagement.CasesInformation
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Dashboard (TodayOnly=1) থেকে এলে শুধু Next Hearing Date, Show ও গ্রিড দেখাবে
+            if (Request.QueryString["TodayOnly"] == "1")
+            {
+                form1.Attributes["class"] = "today-only";
+            }
+
             if (!IsPostBack)
             {
                 LoadCaseTypes();
@@ -55,7 +61,18 @@ namespace Avocate.CaseManagement.CasesInformation
                     // কোনো ClientID ছাড়া সরাসরি পেজ ওপেন হলে সাধারণ লিস্ট
                     pnlList.Visible = true;
                     pnlDetails.Visible = false;
-                    BindCaseGrid(null);
+
+                    if (Request.QueryString["TodayOnly"] == "1")
+                    {
+                        // Dashboard থেকে অটো-ওপেন: আজকের তারিখ ফিল্টারে বসিয়ে সার্চ করা
+                        txtFilterNextDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
+                        showCase();
+                    }
+                    else
+                    {
+                        // মেনু লিংক থেকে এলে আগের মতোই
+                        BindCaseGrid(null);
+                    }
                 }
             }
         }
@@ -538,14 +555,14 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@ClaimAmount",
                         string.IsNullOrEmpty(txtClaimAmount.Text) ? (object)DBNull.Value : (object)Convert.ToDecimal(txtClaimAmount.Text.Trim()));
 
-                    // আপনার আগের কোডে এই লাইনে ClaimAmount চেক করা ছিল, এটিকে ঠিক করে NextHearingDate করা হয়েছে
+                    // আপনার আগের কোডে এই লাইনে ClaimAmount চেক করা ছিল, এটিকে ঠিক করে NextHearingDate করা হয়েছে
                     cmd.Parameters.AddWithValue("@NextHearingDate",
                         string.IsNullOrEmpty(txtNextHearingDate.Text) ? (object)DBNull.Value : (object)Convert.ToDateTime(txtNextHearingDate.Text.Trim()));
 
                     cmd.Parameters.AddWithValue("@CreatedBy",
                         (object)(Session["UserName"] ?? DBNull.Value));
 
-                    // প্রসিডিউরে আউটপুট প্যারামিটারের নাম @ResultCaseID দেওয়া হয়েছে
+                    // প্রসিডিউরে আউটপুট প্যারামিটারের নাম @ResultCaseID দেওয়া হয়েছে
                     SqlParameter outParam = new SqlParameter("@ResultCaseID", SqlDbType.Int)
                     {
                         Direction = ParameterDirection.Output

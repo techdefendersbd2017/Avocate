@@ -261,34 +261,40 @@
             color: #1e7e34;
             font-weight: 700;
         }
+
+        /* ===== Dashboard (TodayOnly) মোডে অপ্রয়োজনীয় অংশ হাইড ===== */
+        .today-only .list-toolbar,
+        .today-only .flt-hide {
+            display: none !important;
+        }
     </style>
 
     <script type="text/javascript">
-        $(document).ready(function () {
-            initializeSelect2();
-            initializeAutocompleteFields();
-        });
+$(document).ready(function () {
+    initializeSelect2();
+    initializeAutocompleteFields();
+});
 
-        function pageLoad(sender, args) {
-            initializeSelect2();
-            initializeAutocompleteFields();
-        }
-
-        function initializeSelect2() {
-            $('.searchable-dropdown').each(function () {
-                if (!$(this).hasClass("select2-hidden-accessible")) {
-                    $(this).select2({
-                        theme: "bootstrap-5",
-                        placeholder: "Search",
-                        allowClear: true,
-                        width: '100%'
-                    });
-                }
-            });
+function pageLoad(sender, args) {
+    initializeSelect2();
+    initializeAutocompleteFields();
 }
 
-        function onClientSuggestionPicked(item) {
-            var $hdn = $('#<%= hdnClientID.ClientID %>');
+function initializeSelect2() {
+    $('.searchable-dropdown').each(function () {
+        if (!$(this).hasClass("select2-hidden-accessible")) {
+            $(this).select2({
+                theme: "bootstrap-5",
+                placeholder: "Search",
+                allowClear: true,
+                width: '100%'
+            });
+        }
+    });
+}
+
+function onClientSuggestionPicked(item) {
+    var $hdn = $('#<%= hdnClientID.ClientID %>');
             var $pill = $('#clientSelectedPill');
 
             if (item && item.clientId) {
@@ -442,7 +448,7 @@
                     <fieldset class="section-box">
                         <div class="row g-3 align-items-end">
                             <!-- Client Name (search by client — a client can have multiple cases) -->
-                            <div class="col-md-2">
+                            <div class="col-md-2 flt-hide">
                                 <label class="form-label fw-bold">Client Name (ক্লায়েন্ট নাম)</label>
                                 <div class="ac-wrapper">
                                     <asp:TextBox ID="txtFilterClientName" runat="server" CssClass="form-control form-control-sm"
@@ -452,13 +458,13 @@
                             </div>
 
                             <!-- Case No -->
-                            <div class="col-md-2">
+                            <div class="col-md-2 flt-hide">
                                 <label class="form-label fw-bold">Case No (মামলা নং)</label>
                                 <asp:TextBox ID="txtFilterCaseNo" runat="server" CssClass="form-control form-control-sm" Text=""></asp:TextBox>
                             </div>
 
                             <!-- Case Type -->
-                            <div class="col-md-2">
+                            <div class="col-md-2 flt-hide">
                                 <label class="form-label fw-bold">Case Type (মামলার ধরন)</label>
                                 <asp:DropDownList ID="ddlFilterCaseType" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
                                     <asp:ListItem Text="--All Type--" Value="0" />
@@ -466,13 +472,13 @@
                             </div>
 
                             <!-- Court Name -->
-                            <div class="col-md-2">
+                            <div class="col-md-2 flt-hide">
                                 <label class="form-label fw-bold">Court Name (আদালতের নাম)</label>
                                 <asp:TextBox ID="txtFilterCourtName" runat="server" CssClass="form-control form-control-sm" Text=""></asp:TextBox>
                             </div>
 
                             <!-- Case Status -->
-                            <div class="col-md-2">
+                            <div class="col-md-2 flt-hide">
                                 <label class="form-label fw-bold">Case Status (মামলার অবস্থা)</label>
                                 <asp:DropDownList ID="ddlFilterStatus" runat="server" CssClass="form-select form-select-sm searchable-dropdown">
                                     <asp:ListItem Text="--All Status--" Value="0" />

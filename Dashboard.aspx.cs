@@ -25,7 +25,8 @@ namespace Avocate
         {
             if (Session["User_ID"] == null)
             {
-                Response.Redirect("~/Dashboard.aspx");
+                // সেশন না থাকলে Login পেজে পাঠানো (আগে নিজের পেজেই redirect হয়ে লুপ হচ্ছিল)
+                Response.Redirect("~/Login.aspx");
                 return;
             }
             User_ID = Session["User_ID"].ToString();
@@ -187,7 +188,7 @@ namespace Avocate
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("Dashboard.aspx");
+            Response.Redirect("Login.aspx");
         }
         private void CloseConnection()
         {

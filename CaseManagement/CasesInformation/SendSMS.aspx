@@ -149,7 +149,7 @@
                     <ItemTemplate>
                         <asp:TextBox
                             ID="txtMessage"
-                            runat="server" ReadOnly="true"
+                            runat="server"
                             Text='<%# Eval("MessageText") %>'
                             TextMode="MultiLine"
                             Rows="2"

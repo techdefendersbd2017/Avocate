@@ -192,6 +192,10 @@
                     <fieldset class="section-box">
                         <div class="row g-3 align-items-end">
                             <div class="col-md-3">
+                                <label class="form-label fw-bold">File No</label>
+                                <asp:TextBox ID="txtFile" runat="server" CssClass="form-control form-control-sm" placeholder="File No..."></asp:TextBox>
+                            </div>
+                            <div class="col-md-3">
                                 <label class="form-label fw-bold">Client Name (ক্লায়েন্ট নাম)</label>
                                 <asp:TextBox ID="txtFilterClientName" runat="server" CssClass="form-control form-control-sm" placeholder="Search by name..."></asp:TextBox>
                             </div>
@@ -224,7 +228,8 @@
                             </asp:TemplateField>
 
                             <asp:BoundField DataField="ClientID" HeaderText="Client ID" ItemStyle-Width="5%" />
-                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="15%" />
+                            <asp:BoundField DataField="FileNo" HeaderText="File No (ফাইল নম্বর)" ItemStyle-Width="5%" />
+                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="FatherName" HeaderText="Father's Name (বাবার নাম)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="Phone" HeaderText="Mobile (মোবাইল)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="Address" HeaderText="Address (ঠিকানা)" ItemStyle-Width="15%" />

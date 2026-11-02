@@ -51,6 +51,15 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.Button btnAddNewClient;
 
         /// <summary>
+        /// txtFile control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtFile;
+
+        /// <summary>
         /// txtFilterClientName control.
         /// </summary>
         /// <remarks>

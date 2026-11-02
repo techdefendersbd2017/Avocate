@@ -14,7 +14,7 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             if (!IsPostBack)
             {
-                BindClientGrid(); 
+                BindClientGrid();
             }
         }
 
@@ -27,7 +27,7 @@ namespace Avocate.CaseManagement.CasesInformation
             {
                 con = conn.openConnection();
 
-                using (SqlCommand cmd = new SqlCommand("Pro_Clients_Search", con))
+                using (SqlCommand cmd = new SqlCommand("techdefendersbd.Pro_Clients_Search", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
 
@@ -42,6 +42,10 @@ namespace Avocate.CaseManagement.CasesInformation
 
                     cmd.Parameters.AddWithValue("@Phone",
                         string.IsNullOrWhiteSpace(txtFilterClientPhone.Text) ? (object)DBNull.Value : txtFilterClientPhone.Text.Trim());
+
+                    // ফিক্স: লিস্টের ফিল্টার বক্স (txtFile) থেকে ভ্যালু নেওয়া হচ্ছে, txtFileNo (ফর্মের বক্স) থেকে নয়
+                    cmd.Parameters.AddWithValue("@FileNo",
+                        string.IsNullOrWhiteSpace(txtFile.Text) ? (object)DBNull.Value : txtFile.Text.Trim());
 
                     using (SqlDataAdapter sda = new SqlDataAdapter(cmd))
                     {
@@ -60,7 +64,8 @@ namespace Avocate.CaseManagement.CasesInformation
             }
             finally
             {
-                if (con != null && con.State != ConnectionState.Closed) con.Close();
+                if (con != null && con.State != ConnectionState.Closed)
+                    con.Close();
             }
         }
 
@@ -99,19 +104,19 @@ namespace Avocate.CaseManagement.CasesInformation
                     break;
 
                 case "EditCase":
+                case "ViewCase": // aspx-এ "View Case" বাটনের CommandName ViewCase, আগে এটা হ্যান্ডেল হচ্ছিল না
                     Response.Redirect("CaseEntry.aspx?ClientID=" + clientId + "&Mode=View", false);
                     Context.ApplicationInstance.CompleteRequest();
                     break;
 
-                //case "CaseView":
-                //    {
-                //        string url = "CaseReport.aspx?ClientID=" + clientId +;
-                //        string script = "window.open('" + url + "', '_blank');";
-                //        ClientScript.RegisterStartupScript(this.GetType(), "openReportTab", script, true);
-                //    }
-                //    break;
+                    //case "CaseView":
+                    //    {
+                    //        string url = "CaseReport.aspx?ClientID=" + clientId;
+                    //        string script = "window.open('" + url + "', '_blank');";
+                    //        ClientScript.RegisterStartupScript(this.GetType(), "openReportTab", script, true);
+                    //    }
+                    //    break;
             }
-
         }
 
         // ================= ADD / EDIT FORM =================
@@ -125,7 +130,9 @@ namespace Avocate.CaseManagement.CasesInformation
 
         private void ClearClientForm()
         {
-            // Clear all text boxes inside the client form
+            // ফিক্স: hidden ClientID ক্লিয়ার না করলে পরের "Add New" আগের ক্লায়েন্টকেই update করে ফেলত
+            hdnClientID.Value = string.Empty;
+
             txtCliantID.Text = string.Empty;
             txtFileNo.Text = string.Empty;
             txtClientName.Text = string.Empty;
@@ -143,6 +150,9 @@ namespace Avocate.CaseManagement.CasesInformation
             txtClientAddressBangla.Text = string.Empty;
             txtParmanetAddress.Text = string.Empty;
             txtParmanetAddressBangla.Text = string.Empty;
+
+            imgClientPhotoPreview.ImageUrl = "~/Images/no-photo.png";
+            lblMsg.Text = string.Empty;
         }
 
         private void LoadClientIntoForm(int clientId)
@@ -159,6 +169,7 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@ClientName", DBNull.Value);
                     cmd.Parameters.AddWithValue("@FatherName", DBNull.Value);
                     cmd.Parameters.AddWithValue("@Phone", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@FileNo", DBNull.Value); // স্পষ্টতার জন্য যোগ করা হলো
 
                     using (SqlDataAdapter sda = new SqlDataAdapter(cmd))
                     {
@@ -170,7 +181,7 @@ namespace Avocate.CaseManagement.CasesInformation
                             DataRow row = dt.Rows[0];
 
                             hdnClientID.Value = row["ClientID"].ToString();
-                            txtFileNo.Text = row["FileNO"].ToString();
+                            txtFileNo.Text = row["FileNo"].ToString();
                             txtCliantID.Text = row["ClientID"].ToString();
                             txtClientName.Text = row["ClientName"].ToString();
 
@@ -189,21 +200,19 @@ namespace Avocate.CaseManagement.CasesInformation
                             SetIfExists(dt, row, "PermanentAddress", txtParmanetAddress);
                             SetIfExists(dt, row, "PermanentAddressBangla", txtParmanetAddressBangla);
 
-                            // ===== নতুন: ক্লায়েন্টের ছবি লোড =====
+                            // ===== ক্লায়েন্টের ছবি লোড =====
+                            // SP-ই Clients_Photo রিটার্ন করে, তাই আলাদা কুয়েরি ছাড়াই row থেকে নেওয়া যায়
                             imgClientPhotoPreview.ImageUrl = "~/Images/no-photo.png";
 
-                            using (SqlCommand photoCmd = new SqlCommand("SELECT Clients_Photo FROM Clients WHERE ClientID = @ClientID", con))
+                            if (dt.Columns.Contains("Clients_Photo")
+                                && row["Clients_Photo"] != DBNull.Value)
                             {
-                                photoCmd.Parameters.AddWithValue("@ClientID", clientId);
-                                object photo = photoCmd.ExecuteScalar();
-
-                                if (photo != null && photo != DBNull.Value)
-                                {
-                                    byte[] bytes = (byte[])photo;
-                                    if (bytes.Length > 0)
-                                        imgClientPhotoPreview.ImageUrl = "data:image/jpeg;base64," + Convert.ToBase64String(bytes);
-                                }
+                                byte[] bytes = (byte[])row["Clients_Photo"];
+                                if (bytes.Length > 0)
+                                    imgClientPhotoPreview.ImageUrl = "data:image/jpeg;base64," + Convert.ToBase64String(bytes);
                             }
+
+                            lblMsg.Text = "";
                         }
                         else
                         {
@@ -212,7 +221,6 @@ namespace Avocate.CaseManagement.CasesInformation
                         }
                     }
                 }
-                if (string.IsNullOrEmpty(lblMsg.Text)) lblMsg.Text = "";
             }
             catch (Exception ex)
             {
@@ -280,10 +288,10 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@PermanentAddress", string.IsNullOrEmpty(txtParmanetAddress.Text) ? (object)DBNull.Value : txtParmanetAddress.Text.Trim());
                     cmd.Parameters.AddWithValue("@PermanentAddressBangla", string.IsNullOrEmpty(txtParmanetAddressBangla.Text) ? (object)DBNull.Value : txtParmanetAddressBangla.Text.Trim());
 
-                    // ===== নতুন: File No =====
+                    // ===== File No =====
                     cmd.Parameters.AddWithValue("@FileNO", txtFileNo.Text.Trim());
 
-                    // ===== নতুন: Client Photo (image column) =====
+                    // ===== Client Photo (image column) =====
                     SqlParameter pPhoto = cmd.Parameters.Add("@Clients_Photo", SqlDbType.Image);
                     if (fuClientPhoto.HasFile)
                         pPhoto.Value = fuClientPhoto.FileBytes;
@@ -304,12 +312,12 @@ namespace Avocate.CaseManagement.CasesInformation
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Save Successfully!');", true);
 
                 ClearClientForm();
-                BindClientGrid();
             }
             catch (Exception ex)
             {
                 lblMsg.ForeColor = System.Drawing.Color.Red;
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('" + ex.Message.Replace("'", "\\'") + "');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert",
+                    "alert('" + ex.Message.Replace("'", "\\'").Replace("\r", " ").Replace("\n", " ") + "');", true);
             }
             finally
             {
