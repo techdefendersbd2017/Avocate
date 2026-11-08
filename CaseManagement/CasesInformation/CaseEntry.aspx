@@ -270,31 +270,48 @@
     </style>
 
     <script type="text/javascript">
-$(document).ready(function () {
-    initializeSelect2();
-    initializeAutocompleteFields();
-});
+        $(document).ready(function () {
+            initializeSelect2();
+            initializeAutocompleteFields();
+        });
 
-function pageLoad(sender, args) {
-    initializeSelect2();
-    initializeAutocompleteFields();
-}
+        function pageLoad(sender, args) {
+            initializeSelect2();
+            initializeAutocompleteFields();
+        }
 
-function initializeSelect2() {
-    $('.searchable-dropdown').each(function () {
-        if (!$(this).hasClass("select2-hidden-accessible")) {
-            $(this).select2({
-                theme: "bootstrap-5",
-                placeholder: "Search",
-                allowClear: true,
-                width: '100%'
+        function initializeSelect2() {
+            $('.searchable-dropdown').each(function () {
+                if (!$(this).hasClass("select2-hidden-accessible")) {
+                    $(this).select2({
+                        theme: "bootstrap-5",
+                        placeholder: "Search",
+                        allowClear: true,
+                        width: '100%'
+                    });
+                }
             });
         }
-    });
-}
 
-function onClientSuggestionPicked(item) {
-    var $hdn = $('#<%= hdnClientID.ClientID %>');
+        // ===== List Print View: নির্বাচিত তারিখের মামলার তালিকা নতুন ট্যাবে খোলে =====
+        function openListPrint() {
+            var dt = $('#<%= txtFilterNextDate.ClientID %>').val();
+            if (!dt) {
+                alert('অনুগ্রহ করে Next Hearing Date নির্বাচন করুন।');
+                return false;
+            }
+            var q = 'date=' + encodeURIComponent(dt)
+                  + '&clientName=' + encodeURIComponent($('#<%= txtFilterClientName.ClientID %>').val() || '')
+                  + '&caseNo=' + encodeURIComponent($('#<%= txtFilterCaseNo.ClientID %>').val() || '')
+                  + '&caseType=' + encodeURIComponent($('#<%= ddlFilterCaseType.ClientID %>').val() || '0')
+                  + '&court=' + encodeURIComponent($('#<%= txtFilterCourtName.ClientID %>').val() || '')
+                  + '&status=' + encodeURIComponent($('#<%= ddlFilterStatus.ClientID %>').val() || '0');
+            window.open('CaseListPrint.aspx?' + q, '_blank');
+            return false; // postback বন্ধ
+        }
+
+        function onClientSuggestionPicked(item) {
+            var $hdn = $('#<%= hdnClientID.ClientID %>');
             var $pill = $('#clientSelectedPill');
 
             if (item && item.clientId) {
@@ -307,126 +324,126 @@ function onClientSuggestionPicked(item) {
         }
 
         function clearSelectedClient() {
-            $('#<%= hdnClientID.ClientID %>').val('');
-            $('#clientSelectedPill').removeClass('show');
+    $('#<%= hdnClientID.ClientID %>').val('');
+    $('#clientSelectedPill').removeClass('show');
+}
+
+function bindAutocomplete(inputId, listId, webMethodName, onPick) {
+    var $input = $('#' + inputId);
+    var $list = $('#' + listId);
+
+    if ($input.length === 0 || $list.length === 0) return;
+    if ($input.data('ac-bound')) return;
+    $input.data('ac-bound', true);
+
+    // If this field supports linking to an existing record (e.g. Client),
+    // typing manually means the previous selection is no longer valid.
+    $input.on('input', function () {
+        if (typeof onPick === 'function') { onPick(null); }
+    });
+
+    $input.on('keyup', function (e) {
+        if ([13, 27, 38, 40].indexOf(e.keyCode) !== -1) return;
+
+        var term = $input.val().trim();
+        if (_acDebounceTimer) clearTimeout(_acDebounceTimer);
+
+        if (term.length < 1) {
+            $list.removeClass('show').empty();
+            return;
         }
 
-        function bindAutocomplete(inputId, listId, webMethodName, onPick) {
-            var $input = $('#' + inputId);
-            var $list = $('#' + listId);
+        _acDebounceTimer = setTimeout(function () {
+            fetchSuggestions(webMethodName, term, $list, $input, onPick);
+        }, 250);
+    });
 
-            if ($input.length === 0 || $list.length === 0) return;
-            if ($input.data('ac-bound')) return;
-            $input.data('ac-bound', true);
+    $input.on('keydown', function (e) {
+        var $items = $list.find('.ac-suggestion-item');
+        if ($items.length === 0) return;
 
-            // If this field supports linking to an existing record (e.g. Client),
-            // typing manually means the previous selection is no longer valid.
-            $input.on('input', function () {
-                if (typeof onPick === 'function') { onPick(null); }
-            });
+        var $active = $list.find('.ac-suggestion-item.active');
+        var idx = $items.index($active);
 
-            $input.on('keyup', function (e) {
-                if ([13, 27, 38, 40].indexOf(e.keyCode) !== -1) return;
-
-                var term = $input.val().trim();
-                if (_acDebounceTimer) clearTimeout(_acDebounceTimer);
-
-                if (term.length < 1) {
-                    $list.removeClass('show').empty();
-                    return;
-                }
-
-                _acDebounceTimer = setTimeout(function () {
-                    fetchSuggestions(webMethodName, term, $list, $input, onPick);
-                }, 250);
-            });
-
-            $input.on('keydown', function (e) {
-                var $items = $list.find('.ac-suggestion-item');
-                if ($items.length === 0) return;
-
-                var $active = $list.find('.ac-suggestion-item.active');
-                var idx = $items.index($active);
-
-                if (e.keyCode === 40) {
-                    e.preventDefault();
-                    idx = (idx + 1) % $items.length;
-                    $items.removeClass('active');
-                    $items.eq(idx).addClass('active');
-                } else if (e.keyCode === 38) {
-                    e.preventDefault();
-                    idx = (idx <= 0) ? $items.length - 1 : idx - 1;
-                    $items.removeClass('active');
-                    $items.eq(idx).addClass('active');
-                } else if (e.keyCode === 13) {
-                    if ($active.length) {
-                        e.preventDefault();
-                        $active.trigger('mousedown');
-                    }
-                } else if (e.keyCode === 27) {
-                    $list.removeClass('show').empty();
-                }
-            });
-
-            $(document).on('click', function (e) {
-                if (!$(e.target).closest($input.parent()).length) {
-                    $list.removeClass('show').empty();
-                }
-            });
-
-            $input.on('blur', function () {
-                setTimeout(function () { $list.removeClass('show').empty(); }, 150);
-            });
-        }
-
-        function fetchSuggestions(webMethodName, term, $list, $input, onPick) {
-            $.ajax({
-                type: "POST",
-                url: "CaseEntry.aspx/" + webMethodName,
-                data: JSON.stringify({ prefixText: term }),
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    renderSuggestions(response.d, $list, $input, onPick);
-                },
-                error: function () {
-                    $list.removeClass('show').empty();
-                }
-            });
-        }
-
-        function renderSuggestions(items, $list, $input, onPick) {
-            $list.empty();
-
-            if (!items || items.length === 0) {
-                $list.removeClass('show');
-                return;
+        if (e.keyCode === 40) {
+            e.preventDefault();
+            idx = (idx + 1) % $items.length;
+            $items.removeClass('active');
+            $items.eq(idx).addClass('active');
+        } else if (e.keyCode === 38) {
+            e.preventDefault();
+            idx = (idx <= 0) ? $items.length - 1 : idx - 1;
+            $items.removeClass('active');
+            $items.eq(idx).addClass('active');
+        } else if (e.keyCode === 13) {
+            if ($active.length) {
+                e.preventDefault();
+                $active.trigger('mousedown');
             }
-
-            items.forEach(function (raw) {
-                var isObject = typeof raw === 'object' && raw !== null;
-                var label = isObject ? raw.label : raw;
-
-                var $li = $('<li>').addClass('ac-suggestion-item');
-                $li.append($('<span>').text(label));
-                if (isObject && raw.subLabel) {
-                    $li.append($('<span>').addClass('ac-sub').text(raw.subLabel));
-                }
-
-                $li.on('mousedown', function (e) {
-                    e.preventDefault();
-                    $input.val(label);
-                    $list.removeClass('show').empty();
-                    if (typeof onPick === 'function') {
-                        onPick(isObject ? raw : null);
-                    }
-                });
-                $list.append($li);
-            });
-
-            $list.addClass('show');
+        } else if (e.keyCode === 27) {
+            $list.removeClass('show').empty();
         }
-    </script>
+    });
+
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest($input.parent()).length) {
+            $list.removeClass('show').empty();
+        }
+    });
+
+    $input.on('blur', function () {
+        setTimeout(function () { $list.removeClass('show').empty(); }, 150);
+    });
+}
+
+function fetchSuggestions(webMethodName, term, $list, $input, onPick) {
+    $.ajax({
+        type: "POST",
+        url: "CaseEntry.aspx/" + webMethodName,
+        data: JSON.stringify({ prefixText: term }),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            renderSuggestions(response.d, $list, $input, onPick);
+        },
+        error: function () {
+            $list.removeClass('show').empty();
+        }
+    });
+}
+
+function renderSuggestions(items, $list, $input, onPick) {
+    $list.empty();
+
+    if (!items || items.length === 0) {
+        $list.removeClass('show');
+        return;
+    }
+
+    items.forEach(function (raw) {
+        var isObject = typeof raw === 'object' && raw !== null;
+        var label = isObject ? raw.label : raw;
+
+        var $li = $('<li>').addClass('ac-suggestion-item');
+        $li.append($('<span>').text(label));
+        if (isObject && raw.subLabel) {
+            $li.append($('<span>').addClass('ac-sub').text(raw.subLabel));
+        }
+
+        $li.on('mousedown', function (e) {
+            e.preventDefault();
+            $input.val(label);
+            $list.removeClass('show').empty();
+            if (typeof onPick === 'function') {
+                onPick(isObject ? raw : null);
+            }
+        });
+        $list.append($li);
+    });
+
+    $list.addClass('show');
+}
+</script>
 
 </head>
 <body>
@@ -496,9 +513,11 @@ function onClientSuggestionPicked(item) {
                                 <asp:TextBox ID="txtFilterNextDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date"></asp:TextBox>
                             </div>
 
-                            <!-- Show Button -->
-                            <div class="col-md-2">
-                                <asp:Button ID="btnShow" runat="server" Text="Show (দেখান)" CssClass="btn btn-primary btn-sm w-100" OnClick="btnShow_Click" />
+                            <!-- Show + List Print Buttons -->
+                            <div class="col-md-3 d-flex gap-2">
+                                <asp:Button ID="btnShow" runat="server" Text="Show (দেখান)" CssClass="btn btn-primary btn-sm w-50" OnClick="btnShow_Click" />
+                                <asp:Button ID="btnListPrint" runat="server" Text="🖨 List Print View" CssClass="btn btn-dark btn-sm w-50"
+                                    UseSubmitBehavior="false" CausesValidation="false" OnClientClick="return openListPrint();" />
                             </div>
                         </div>
                     </fieldset>
@@ -544,7 +563,7 @@ function onClientSuggestionPicked(item) {
                         </Columns>
                     </asp:GridView>
                 </div>
-            </asp:Panel>         
+            </asp:Panel>
 
             <!-- ================= 3. CASE ENTRY FORM PANEL (STEP 2) ================= -->
             <asp:Panel ID="pnlDetails" runat="server" Visible="false">
@@ -589,7 +608,7 @@ function onClientSuggestionPicked(item) {
                                                 <label class="form-label small fw-bold req">Year (সাল)</label>
                                                 <asp:TextBox ID="txtCaseYear" runat="server" CssClass="form-control form-control-sm" TextMode="Number" placeholder="2026"></asp:TextBox>
                                             </div>
-                                            
+
                                             <div class="col-md-3">
                                                 <label class="form-label small fw-bold">Filing Date (দাখিলের তারিখ)</label>
                                                 <asp:TextBox ID="txtFilingDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date"></asp:TextBox>
@@ -655,7 +674,7 @@ function onClientSuggestionPicked(item) {
                                                 <label class="form-label small fw-bold">Claim Amount (দাবির পরিমাণ)</label>
                                                 <asp:TextBox ID="txtClaimAmount" runat="server" CssClass="form-control form-control-sm" TextMode="Number" placeholder="Amount"></asp:TextBox>
                                             </div>
-                                            
+
                                             <div class="col-md-3">
                                                 <label class="form-label small fw-bold">Next Hearing (পরবর্তী শুনানি)</label>
                                                 <asp:TextBox ID="txtNextHearingDate" runat="server" CssClass="form-control form-control-sm" TextMode="date" placeholder="Amount"></asp:TextBox>

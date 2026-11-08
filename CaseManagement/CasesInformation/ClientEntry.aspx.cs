@@ -15,6 +15,14 @@ namespace Avocate.CaseManagement.CasesInformation
             if (!IsPostBack)
             {
                 BindClientGrid();
+
+                // CaseEntry এর "+ Add New Case" থেকে এলে সরাসরি নতুন ক্লায়েন্ট ফর্ম খুলবে
+                if (Request.QueryString["Mode"] == "AddClient")
+                {
+                    ClearClientForm();
+                    pnlList.Visible = false;
+                    pnlDetails.Visible = true;
+                }
             }
         }
 
@@ -43,7 +51,7 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@Phone",
                         string.IsNullOrWhiteSpace(txtFilterClientPhone.Text) ? (object)DBNull.Value : txtFilterClientPhone.Text.Trim());
 
-                    // ফিক্স: লিস্টের ফিল্টার বক্স (txtFile) থেকে ভ্যালু নেওয়া হচ্ছে, txtFileNo (ফর্মের বক্স) থেকে নয়
+                    // লিস্টের ফিল্টার বক্স (txtFile) থেকে ভ্যালু নেওয়া হচ্ছে
                     cmd.Parameters.AddWithValue("@FileNo",
                         string.IsNullOrWhiteSpace(txtFile.Text) ? (object)DBNull.Value : txtFile.Text.Trim());
 
@@ -104,18 +112,10 @@ namespace Avocate.CaseManagement.CasesInformation
                     break;
 
                 case "EditCase":
-                case "ViewCase": // aspx-এ "View Case" বাটনের CommandName ViewCase, আগে এটা হ্যান্ডেল হচ্ছিল না
+                case "ViewCase":
                     Response.Redirect("CaseEntry.aspx?ClientID=" + clientId + "&Mode=View", false);
                     Context.ApplicationInstance.CompleteRequest();
                     break;
-
-                    //case "CaseView":
-                    //    {
-                    //        string url = "CaseReport.aspx?ClientID=" + clientId;
-                    //        string script = "window.open('" + url + "', '_blank');";
-                    //        ClientScript.RegisterStartupScript(this.GetType(), "openReportTab", script, true);
-                    //    }
-                    //    break;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Avocate.CaseManagement.CasesInformation
 
         private void ClearClientForm()
         {
-            // ফিক্স: hidden ClientID ক্লিয়ার না করলে পরের "Add New" আগের ক্লায়েন্টকেই update করে ফেলত
+            // hidden ClientID ক্লিয়ার না করলে পরের "Add New" আগের ক্লায়েন্টকেই update করে ফেলত
             hdnClientID.Value = string.Empty;
 
             txtCliantID.Text = string.Empty;
@@ -169,7 +169,7 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@ClientName", DBNull.Value);
                     cmd.Parameters.AddWithValue("@FatherName", DBNull.Value);
                     cmd.Parameters.AddWithValue("@Phone", DBNull.Value);
-                    cmd.Parameters.AddWithValue("@FileNo", DBNull.Value); // স্পষ্টতার জন্য যোগ করা হলো
+                    cmd.Parameters.AddWithValue("@FileNo", DBNull.Value);
 
                     using (SqlDataAdapter sda = new SqlDataAdapter(cmd))
                     {
@@ -201,7 +201,6 @@ namespace Avocate.CaseManagement.CasesInformation
                             SetIfExists(dt, row, "PermanentAddressBangla", txtParmanetAddressBangla);
 
                             // ===== ক্লায়েন্টের ছবি লোড =====
-                            // SP-ই Clients_Photo রিটার্ন করে, তাই আলাদা কুয়েরি ছাড়াই row থেকে নেওয়া যায়
                             imgClientPhotoPreview.ImageUrl = "~/Images/no-photo.png";
 
                             if (dt.Columns.Contains("Clients_Photo")
@@ -227,7 +226,6 @@ namespace Avocate.CaseManagement.CasesInformation
                 lblMsg.ForeColor = System.Drawing.Color.Red;
                 lblMsg.Text = "ক্লায়েন্ট লোড করতে সমস্যা হয়েছে: " + ex.Message;
 
-                // ডিবাগের জন্য সাময়িকভাবে alert দিয়ে দেখুন আসল এরর কী
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "loadErr",
                     "alert('" + ex.Message.Replace("'", "").Replace("\r", " ").Replace("\n", " ") + "');", true);
             }
@@ -245,6 +243,12 @@ namespace Avocate.CaseManagement.CasesInformation
         protected void btnSaveClient_Click(object sender, EventArgs e)
         {
             SqlConnection con = null;
+
+            // নতুন ক্লায়েন্ট কিনা — ফর্ম ক্লিয়ার করার আগেই নির্ধারণ
+            bool isNewClient = string.IsNullOrWhiteSpace(hdnClientID.Value) || hdnClientID.Value.Trim() == "0";
+            int savedClientId = 0;
+            bool saveSuccess = false;
+
             try
             {
                 // ছবির সাইজ চেক (সর্বোচ্চ 2 MB)
@@ -262,7 +266,7 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.CommandType = CommandType.StoredProcedure;
 
                     // ClientID: নতুন হলে DBNull, এডিট হলে int
-                    if (string.IsNullOrWhiteSpace(hdnClientID.Value) || hdnClientID.Value.Trim() == "0")
+                    if (isNewClient)
                         cmd.Parameters.AddWithValue("@ClientID", DBNull.Value);
                     else
                         cmd.Parameters.AddWithValue("@ClientID", Convert.ToInt32(hdnClientID.Value.Trim()));
@@ -305,8 +309,11 @@ namespace Avocate.CaseManagement.CasesInformation
                     {
                         hdnClientID.Value = result.ToString();
                         txtCliantID.Text = result.ToString();
+                        int.TryParse(result.ToString(), out savedClientId);
                     }
                 }
+
+                saveSuccess = true;
 
                 lblMsg.ForeColor = System.Drawing.Color.Green;
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('Save Successfully!');", true);
@@ -322,6 +329,14 @@ namespace Avocate.CaseManagement.CasesInformation
             finally
             {
                 if (con != null && con.State != ConnectionState.Closed) con.Close();
+            }
+
+            // CaseEntry থেকে "Add New" এর মাধ্যমে এসে নতুন ক্লায়েন্ট সেভ হলে সরাসরি ওই ক্লায়েন্টের কেস ফর্মে যাবে
+            if (saveSuccess && isNewClient && savedClientId > 0 && Request.QueryString["Mode"] == "AddClient")
+            {
+                Response.Redirect("CaseEntry.aspx?ClientID=" + savedClientId + "&Mode=Add", false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
             }
 
             pnlDetails.Visible = false;

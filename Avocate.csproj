@@ -108,6 +108,7 @@
   <ItemGroup>
     <Content Include="CaseManagement\CasesInformation\AddCaseType.aspx" />
     <Content Include="CaseManagement\CasesInformation\CaseEntry.aspx" />
+    <Content Include="CaseManagement\CasesInformation\CaseListPrint.aspx" />
     <Content Include="CaseManagement\CasesInformation\CaseReport.aspx" />
     <Content Include="CaseManagement\CasesInformation\ClientEntry.aspx" />
     <Content Include="CaseManagement\CasesInformation\PaymentReceiveForm.aspx" />
@@ -141,6 +142,13 @@
     </Compile>
     <Compile Include="CaseManagement\CasesInformation\CaseEntry.aspx.designer.cs">
       <DependentUpon>CaseEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\CaseListPrint.aspx.cs">
+      <DependentUpon>CaseListPrint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\CaseListPrint.aspx.designer.cs">
+      <DependentUpon>CaseListPrint.aspx</DependentUpon>
     </Compile>
     <Compile Include="CaseManagement\CasesInformation\CaseReport.aspx.cs">
       <DependentUpon>CaseReport.aspx</DependentUpon>

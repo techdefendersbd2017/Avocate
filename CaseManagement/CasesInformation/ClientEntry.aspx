@@ -152,28 +152,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
 <!-- Client Photo Preview -->
-<%--<script>
-    function previewClientPhoto(input, imgId) {
-        // প্রথমে ID দিয়ে খোঁজে, না পেলে একই বক্সের ভেতরের ছবিটা নেয়
-        var img = document.getElementById(imgId);
-        if (!img) {
-            var box = input.closest('.client-photo-box');
-            img = box ? box.querySelector('img.client-photo-preview') : null;
-        }
-        if (!img) return;
-
-        if (input.files && input.files[0]) {
-            var file = input.files[0];
-            if (!/^image\//.test(file.type)) return; // শুধু ইমেজ ফাইল
-
-            var reader = new FileReader();
-            reader.onload = function (e) {
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
+<script>
+function previewClientPhoto(input, imgId) {
+    var img = document.getElementById(imgId);
+    if (!img) {
+        var box = input.closest('.client-photo-box');
+        img = box ? box.querySelector('img.client-photo-preview') : null;
     }
-</script>--%>
+    if (!img) return;
+
+    if (input.files && input.files[0]) {
+        var file = input.files[0];
+        if (!/^image\//.test(file.type)) return;
+
+        var reader = new FileReader();
+        reader.onload = function (e) { img.src = e.target.result; };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
 </head>
 <body>
     <form id="form1" runat="server">
