@@ -42,6 +42,15 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.Panel pnlList;
 
         /// <summary>
+        /// btnTodayReport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnTodayReport;
+
+        /// <summary>
         /// btnAddNewPayment control.
         /// </summary>
         /// <remarks>
@@ -166,6 +175,15 @@ namespace Avocate.CaseManagement.CasesInformation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnPaymentID;
+
+        /// <summary>
+        /// rblMode control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButtonList rblMode;
 
         /// <summary>
         /// txtReceiptNo control.

@@ -111,7 +111,10 @@
     <Content Include="CaseManagement\CasesInformation\CaseListPrint.aspx" />
     <Content Include="CaseManagement\CasesInformation\CaseReport.aspx" />
     <Content Include="CaseManagement\CasesInformation\ClientEntry.aspx" />
+    <Content Include="CaseManagement\CasesInformation\ExpenseForm.aspx" />
+    <Content Include="CaseManagement\CasesInformation\ExpenseReport.aspx" />
     <Content Include="CaseManagement\CasesInformation\PaymentReceiveForm.aspx" />
+    <Content Include="CaseManagement\CasesInformation\PaymentReceiveReport.aspx" />
     <Content Include="CaseManagement\CasesInformation\SendSMS.aspx" />
     <Content Include="Dashboard.aspx" />
     <Content Include="ERPConfiguration\UserAuthorization\FormEntry.aspx" />
@@ -164,12 +167,33 @@
     <Compile Include="CaseManagement\CasesInformation\ClientEntry.aspx.designer.cs">
       <DependentUpon>ClientEntry.aspx</DependentUpon>
     </Compile>
+    <Compile Include="CaseManagement\CasesInformation\ExpenseForm.aspx.cs">
+      <DependentUpon>ExpenseForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\ExpenseForm.aspx.designer.cs">
+      <DependentUpon>ExpenseForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\ExpenseReport.aspx.cs">
+      <DependentUpon>ExpenseReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\ExpenseReport.aspx.designer.cs">
+      <DependentUpon>ExpenseReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CaseManagement\CasesInformation\PaymentReceiveForm.aspx.cs">
       <DependentUpon>PaymentReceiveForm.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="CaseManagement\CasesInformation\PaymentReceiveForm.aspx.designer.cs">
       <DependentUpon>PaymentReceiveForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\PaymentReceiveReport.aspx.cs">
+      <DependentUpon>PaymentReceiveReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CaseManagement\CasesInformation\PaymentReceiveReport.aspx.designer.cs">
+      <DependentUpon>PaymentReceiveReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="CaseManagement\CasesInformation\SendSMS.aspx.cs">
       <DependentUpon>SendSMS.aspx</DependentUpon>

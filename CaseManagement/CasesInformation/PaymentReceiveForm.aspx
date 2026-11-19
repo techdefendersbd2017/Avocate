@@ -128,6 +128,17 @@
             margin-top: 8px;
         }
 
+        /* ================= MODE SELECTOR (Today / All) ================= */
+        .mode-box {
+            background: #fff;
+            border: 1px dashed #81c784;
+            border-radius: 8px;
+            padding: 8px 14px;
+        }
+        .mode-box table { margin: 0; }
+        .mode-box td { padding-right: 24px; }
+        .mode-box label { margin-left: 4px; cursor: pointer; }
+
         /* ================= FEE SUMMARY BOXES ================= */
         .summary-box {
             border: 1px solid #e1e6ec;
@@ -174,7 +185,13 @@
                 <div>
                     <div class="list-toolbar">
                         <div class="list-title">Payment Receive List (পেমেন্ট গ্রহণ তালিকা)</div>
-                        <asp:Button ID="btnAddNewPayment" runat="server" Text="+ Receive New Payment (নতুন পেমেন্ট)" CssClass="btn btn-success btn-sm" OnClick="btnAddNewPayment_Click" />
+                        <div class="d-flex gap-2">
+                            <!-- আজকের পেমেন্ট রিপোর্ট: আলাদা ট্যাবে খুলবে (postback হয় না) -->
+                            <asp:Button ID="btnTodayReport" runat="server" Text="🖨 Today's Report (আজকের রিপোর্ট)" CssClass="btn btn-outline-primary btn-sm"
+                                CausesValidation="False" UseSubmitBehavior="False"
+                                OnClientClick="window.open('PaymentReceiveReport.aspx', '_blank'); return false;" />
+                            <asp:Button ID="btnAddNewPayment" runat="server" Text="+ Receive New Payment (নতুন পেমেন্ট)" CssClass="btn btn-success btn-sm" OnClick="btnAddNewPayment_Click" />
+                        </div>
                     </div>
 
                     <asp:Label ID="lblListMsg" runat="server" CssClass="d-block mb-2 text-center fw-bold" />
@@ -232,7 +249,7 @@
                             <asp:BoundField DataField="Amount" HeaderText="Amount (টাকা)" DataFormatString="{0:N2}" ItemStyle-CssClass="amount-cell" ItemStyle-Width="9%" />
                             <asp:BoundField DataField="ReceivedBy" HeaderText="Received By (গ্রহণকারী)" ItemStyle-Width="9%" />
 
-                            <asp:TemplateField HeaderText="Action (কার্যক্রম)">
+<%--                            <asp:TemplateField HeaderText="Action (কার্যক্রম)">
                                 <ItemTemplate>
                                     <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
                                         <asp:LinkButton ID="lnkEditPayment" runat="server" Text="Edit (এডিট)" CommandName="EditPayment" CommandArgument='<%# Eval("PaymentID") %>'
@@ -244,7 +261,7 @@
                                     </div>
                                 </ItemTemplate>
                                 <ItemStyle Width="12%" />
-                            </asp:TemplateField>
+                            </asp:TemplateField>--%>
                         </Columns>
                     </asp:GridView>
 
@@ -272,6 +289,18 @@
                                     <fieldset class="section-box payment-box">
                                         <legend>Payment Information (পেমেন্ট তথ্য)</legend>
                                         <div class="row g-3">
+
+                                            <!-- Mode selector: আজকের মামলা / সব -->
+                                            <div class="col-12">
+                                                <div class="mode-box">
+                                                    <asp:RadioButtonList ID="rblMode" runat="server" RepeatDirection="Horizontal"
+                                                        RepeatLayout="Table" CssClass="small fw-bold"
+                                                        AutoPostBack="true" OnSelectedIndexChanged="rblMode_SelectedIndexChanged">
+                                                        <asp:ListItem Value="Today" Text="আজকের মামলা (Today's Cases)" Selected="True"></asp:ListItem>
+                                                        <asp:ListItem Value="All" Text="সব ক্লায়েন্ট ও মামলা (All - তারিখ ছাড়া)"></asp:ListItem>
+                                                    </asp:RadioButtonList>
+                                                </div>
+                                            </div>
 
                                             <div class="col-md-2">
                                                 <label class="form-label small fw-bold">Receipt No (রশিদ নং)</label>
@@ -390,29 +419,29 @@
         </div>
 
         <script type="text/javascript">
-            // Select2 init: প্রথম লোডে এবং প্রতিটি UpdatePanel (partial postback) এর পরে আবার চালু হয়
-            function initSelect2() {
-                $('.js-select2').each(function () {
-                    var $el = $(this);
-                    if ($el.hasClass('select2-hidden-accessible')) { return; }   // আগে থেকেই init করা থাকলে বাদ
+// Select2 init: প্রথম লোডে এবং প্রতিটি UpdatePanel (partial postback) এর পরে আবার চালু হয়
+function initSelect2() {
+    $('.js-select2').each(function () {
+        var $el = $(this);
+        if ($el.hasClass('select2-hidden-accessible')) { return; }   // আগে থেকেই init করা থাকলে বাদ
 
-                    $el.select2({
-                        theme: 'bootstrap-5',
-                        width: '100%',
-                        selectionCssClass: 'select2--small',
-                        dropdownCssClass: 'select2--small',
-                        // data-search="false" হলে সার্চ বক্স লুকানো থাকবে (ছোট লিস্টের জন্য)
-                        minimumResultsForSearch: ($el.data('search') === false) ? Infinity : 0,
-                        language: {
-                            noResults: function () { return 'কিছু পাওয়া যায়নি (No results found)'; },
-                            searching: function () { return 'খোঁজা হচ্ছে...'; }
-                        }
-                    });
-                });
+        $el.select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            selectionCssClass: 'select2--small',
+            dropdownCssClass: 'select2--small',
+            // data-search="false" হলে সার্চ বক্স লুকানো থাকবে (ছোট লিস্টের জন্য)
+            minimumResultsForSearch: ($el.data('search') === false) ? Infinity : 0,
+            language: {
+                noResults: function () { return 'কিছু পাওয়া যায়নি (No results found)'; },
+                searching: function () { return 'খোঁজা হচ্ছে...'; }
             }
+        });
+    });
+}
 
-            Sys.Application.add_load(initSelect2);
-        </script>
+Sys.Application.add_load(initSelect2);
+</script>
     </form>
 </body>
 </html>

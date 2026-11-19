@@ -536,6 +536,7 @@ function renderSuggestions(items, $list, $input, onPick) {
                                 <ItemStyle Width="4%" />
                             </asp:TemplateField>
 
+                            <asp:BoundField DataField="ClientName" HeaderText="Name (নাম)" ItemStyle-Width="9%" />
                             <asp:BoundField DataField="CaseNo" HeaderText="Case No (মামলা নং)" ItemStyle-Width="9%" />
                             <asp:BoundField DataField="CaseYear" HeaderText="Year (সাল)" ItemStyle-Width="9%" />
                             <asp:BoundField DataField="CaseType" HeaderText="Case Type (মামলার ধরন)" ItemStyle-Width="8%" />

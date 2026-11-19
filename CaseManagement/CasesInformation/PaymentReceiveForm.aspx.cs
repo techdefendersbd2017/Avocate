@@ -13,6 +13,16 @@ namespace Avocate.CaseManagement.CasesInformation
         DatabaseConnection conn = new DatabaseConnection();
         private const string SessionUserKey = "UserName";
 
+        // ------------------------------------------------------------------
+        // ডাটাবেস অনুযায়ী আসল নাম (script.sql থেকে নেওয়া)
+        //   ClientsTable = ক্লায়েন্ট টেবিল (স্কিমা techdefendersbd)
+        //   CasesTable   = মামলার টেবিল
+        //   CaseDateCol  = যে তারিখ দিয়ে "আজকের মামলা" ধরা হবে (পরবর্তী শুনানির তারিখ)
+        // ------------------------------------------------------------------
+        private const string ClientsTable = "[techdefendersbd].[Clients]";
+        private const string CasesTable = "[dbo].[CaseEntries]";
+        private const string CaseDateCol = "[NextHearingDate]";
+
         private string CurrentUser
         {
             get
@@ -26,6 +36,12 @@ namespace Avocate.CaseManagement.CasesInformation
         private bool CanDeletePayment()
         {
             return false;
+        }
+
+        // true = শুধু আজকের মামলা, false = সব ক্লায়েন্ট ও সব মামলা
+        private bool TodayOnly
+        {
+            get { return rblMode.SelectedValue == "Today"; }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -68,6 +84,30 @@ namespace Avocate.CaseManagement.CasesInformation
                 using (SqlCommand cmd = new SqlCommand(procName, c))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
+                    if (parameters != null) cmd.Parameters.AddRange(parameters);
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
+            finally
+            {
+                if (c != null && c.State == ConnectionState.Open) c.Close();
+            }
+            return dt;
+        }
+
+        /// <summary>Inline SQL চালিয়ে DataTable ফেরত দেয় (parameter সহ)।</summary>
+        private DataTable ExecQuery(string sql, params SqlParameter[] parameters)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection c = null;
+            try
+            {
+                c = GetOpenConnection();
+                using (SqlCommand cmd = new SqlCommand(sql, c))
+                {
                     if (parameters != null) cmd.Parameters.AddRange(parameters);
                     using (SqlDataAdapter da = new SqlDataAdapter(cmd))
                     {
@@ -172,8 +212,8 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             try
             {
-                ClearForm();
-                LoadClients();
+                ClearForm();          // মোড = Today (ডিফল্ট)
+                LoadClients();        // আজকের মামলা আছে এমন ক্লায়েন্ট
                 LoadCases(0);
                 txtPaymentDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
                 txtReceivedBy.Text = CurrentUser;
@@ -214,35 +254,54 @@ namespace Avocate.CaseManagement.CasesInformation
             SetSelected(ddlPaymentMethod, "Cash");
             pnlSummary.Visible = false;
             lblMsg.Text = "";
+            rblMode.SelectedValue = "Today";   // নতুন পেমেন্টে ডিফল্ট = আজকের মামলা
+        }
+
+        // ---------- Mode change (Today <-> All) ----------
+        protected void rblMode_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                LoadClients();
+                LoadCases(0);
+                pnlSummary.Visible = false;
+                lblMsg.Text = "";
+            }
+            catch (Exception ex)
+            {
+                ShowMsg(lblMsg, "Error: " + Server.HtmlEncode(ex.Message), false);
+            }
         }
 
         // ---------- Client / Case dropdown ----------
         private void LoadClients()
         {
             // NULL থাকলে যেন পুরো নাম ফাঁকা না হয় — তাই ISNULL/NULLIF
-            const string query = @"
-                SELECT [ClientID],
-                       ISNULL([ClientName], '')
-                       + ISNULL(' - ' + NULLIF([FatherName], ''), '')
-                       + ISNULL(' - ' + NULLIF([MotherName], ''), '')
-                       + ISNULL(' - ' + NULLIF([Phone], ''), '') AS Client
-                FROM [Clients]
-                ORDER BY [ClientName]";
+            string query = @"
+                SELECT c.[ClientID],
+                       ISNULL(c.[ClientName], '')
+                       + ISNULL(' - ' + NULLIF(c.[FatherName], ''), '')
+                       + ISNULL(' - ' + NULLIF(c.[MotherName], ''), '')
+                       + ISNULL(' - ' + NULLIF(c.[Phone], ''), '') AS Client
+                FROM " + ClientsTable + @" c ";
 
-            DataTable dt = new DataTable();
-            SqlConnection c = null;
-            try
+            DataTable dt;
+            if (TodayOnly)
             {
-                c = GetOpenConnection();
-                using (SqlCommand cmd = new SqlCommand(query, c))
-                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                {
-                    da.Fill(dt);
-                }
+                // শুধু যাদের আজকের তারিখে শুনানি আছে
+                query += @"
+                WHERE EXISTS (SELECT 1 FROM " + CasesTable + @" cs
+                              WHERE cs.[ClientID] = c.[ClientID]
+                                AND cs.[IsDeleted] = 0
+                                AND CAST(cs." + CaseDateCol + @" AS date) = @Today)
+                ORDER BY c.[ClientName]";
+                dt = ExecQuery(query, P("@Today", DateTime.Today));
             }
-            finally
+            else
             {
-                if (c != null && c.State == ConnectionState.Open) c.Close();
+                // সব ক্লায়েন্ট
+                query += " ORDER BY c.[ClientName]";
+                dt = ExecQuery(query);
             }
 
             ddlClient.DataSource = dt;
@@ -259,7 +318,23 @@ namespace Avocate.CaseManagement.CasesInformation
             ddlCase.Items.Add(new ListItem("-- General / No Case (কেস ছাড়া) --", ""));
             if (clientId <= 0) return;
 
-            DataTable dt = ExecTable("dbo.Pro_PaymentReceive_CaseList", P("@ClientID", clientId));
+            DataTable dt;
+            if (TodayOnly)
+            {
+                // ঐ ক্লায়েন্টের শুধু আজকের তারিখের মামলা
+                string q = "SELECT [CaseID], [CaseNo] FROM " + CasesTable +
+                           " WHERE [ClientID] = @ClientID" +
+                           " AND [IsDeleted] = 0" +
+                           " AND CAST(" + CaseDateCol + " AS date) = @Today" +
+                           " ORDER BY [CaseNo]";
+                dt = ExecQuery(q, P("@ClientID", clientId), P("@Today", DateTime.Today));
+            }
+            else
+            {
+                // ঐ ক্লায়েন্টের সব মামলা (আগের SP)
+                dt = ExecTable("dbo.Pro_PaymentReceive_CaseList", P("@ClientID", clientId));
+            }
+
             foreach (DataRow r in dt.Rows)
             {
                 ddlCase.Items.Add(new ListItem(Convert.ToString(r["CaseNo"]), Convert.ToString(r["CaseID"])));
@@ -340,6 +415,9 @@ namespace Avocate.CaseManagement.CasesInformation
                 DataRow r = dt.Rows[0];
 
                 ClearForm();
+                // Edit এর সময় সব ক্লায়েন্ট/মামলা লোড হবে, যাতে পুরনো পেমেন্টের ক্লায়েন্ট ও মামলা লিস্টে থাকে
+                rblMode.SelectedValue = "All";
+
                 hdnPaymentID.Value = paymentId.ToString();
                 txtReceiptNo.Text = Convert.ToString(r["ReceiptNo"]);
                 txtPaymentDate.Text = Convert.ToDateTime(r["PaymentDate"]).ToString("yyyy-MM-dd");
