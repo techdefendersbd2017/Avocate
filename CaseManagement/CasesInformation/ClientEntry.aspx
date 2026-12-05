@@ -4,10 +4,8 @@
 <html>
 <head runat="server">
     <title>Client Entry</title>
-
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-
     <!-- jQuery -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
@@ -16,7 +14,6 @@
             background-color: #f4f6f9;
             font-size: 14px;
         }
-
         /* ================= FULL WIDTH PAGE LAYOUT ================= */
         .page-wrapper {
             width: 100%;
@@ -31,7 +28,6 @@
                 padding-right: 10px;
             }
         }
-
         /* ================= CARD / HEADER ================= */
         .card-header-custom {
             background: linear-gradient(135deg, #1f4e78 0%, #2c6ca3 100%);
@@ -129,30 +125,52 @@
             border-radius: 12px;
             padding: 4px 10px;
         }
-    </style>
-
-    <script type="text/javascript">
-        // Simple panel persistence across postbacks (list <-> form), matching CaseEntry.aspx
-        function restoreUIState() {
-            try {
-                var scrollY = sessionStorage.getItem('client_scrollY');
-                if (scrollY !== null) {
-                    setTimeout(function () { window.scrollTo(0, parseInt(scrollY, 10) || 0); }, 0);
-                }
-            } catch (e) { }
+        /* ================= CLIENT PHOTO ================= */
+        .client-photo-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
         }
+        .client-photo-preview {
+            width: 110px;
+            height: 130px;
+            object-fit: cover;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #f1f3f5;
+        }
+        .grid-thumb {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+    <!-- jQuery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
-        var _clientScrollSaveTimer = null;
-        window.addEventListener('scroll', function () {
-            if (_clientScrollSaveTimer) { clearTimeout(_clientScrollSaveTimer); }
-            _clientScrollSaveTimer = setTimeout(function () {
-                try { sessionStorage.setItem('client_scrollY', window.scrollY); } catch (e) { }
-            }, 150);
-        });
+<!-- Client Photo Preview -->
+<script>
+function previewClientPhoto(input, imgId) {
+    var img = document.getElementById(imgId);
+    if (!img) {
+        var box = input.closest('.client-photo-box');
+        img = box ? box.querySelector('img.client-photo-preview') : null;
+    }
+    if (!img) return;
 
-        $(document).ready(function () { restoreUIState(); });
-        function pageLoad(sender, args) { restoreUIState(); }
-    </script>
+    if (input.files && input.files[0]) {
+        var file = input.files[0];
+        if (!/^image\//.test(file.type)) return;
+
+        var reader = new FileReader();
+        reader.onload = function (e) { img.src = e.target.result; };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -170,6 +188,10 @@
 
                     <fieldset class="section-box">
                         <div class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">File No</label>
+                                <asp:TextBox ID="txtFile" runat="server" CssClass="form-control form-control-sm" placeholder="File No..."></asp:TextBox>
+                            </div>
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">Client Name (ক্লায়েন্ট নাম)</label>
                                 <asp:TextBox ID="txtFilterClientName" runat="server" CssClass="form-control form-control-sm" placeholder="Search by name..."></asp:TextBox>
@@ -203,7 +225,8 @@
                             </asp:TemplateField>
 
                             <asp:BoundField DataField="ClientID" HeaderText="Client ID" ItemStyle-Width="5%" />
-                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="15%" />
+                            <asp:BoundField DataField="FileNo" HeaderText="File No (ফাইল নম্বর)" ItemStyle-Width="5%" />
+                            <asp:BoundField DataField="ClientName" HeaderText="Client Name (ক্লায়েন্ট নাম)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="FatherName" HeaderText="Father's Name (বাবার নাম)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="Phone" HeaderText="Mobile (মোবাইল)" ItemStyle-Width="10%" />
                             <asp:BoundField DataField="Address" HeaderText="Address (ঠিকানা)" ItemStyle-Width="15%" />
@@ -255,6 +278,7 @@
                                 <ContentTemplate>
 
                                     <asp:HiddenField ID="hdnClientID" runat="server" />
+                                    <asp:HiddenField ID="hdnExistingPhotoPath" runat="server" />
 
                                     <fieldset class="section-box client-box">
                                         <legend>Client Information (ক্লায়েন্ট তথ্য)</legend>
@@ -265,6 +289,13 @@
                                             </div>
 
                                             <div class="col-md-2">
+                                                <label class="form-label small fw-bold req">File No (ফাইল নং)</label>
+                                                <asp:TextBox ID="txtFileNo" runat="server" CssClass="form-control form-control-sm" placeholder="File No"></asp:TextBox>
+                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtFileNo"
+                                                    ErrorMessage="Please enter the File" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
+                                            </div>
+
+                                            <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Client Name English (ক্লায়েন্ট নাম)</label>
                                                 <asp:TextBox ID="txtClientName" runat="server" CssClass="form-control form-control-sm" placeholder="Full name"></asp:TextBox>
                                                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientName"
@@ -274,8 +305,8 @@
                                             <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Client Name Bangla(ক্লায়েন্ট নাম)</label>
                                                 <asp:TextBox ID="txtClientNameBangla" runat="server" CssClass="form-control form-control-sm" placeholder="Full name Bangla"></asp:TextBox>
-                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientName"
-                                                    ErrorMessage="Please enter the client name" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
+                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientNameBangla"
+                                                    ErrorMessage="Please enter the client name in Bangla" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
                                             </div>
 
                                             <div class="col-md-3">
@@ -289,17 +320,19 @@
                                             </div>
                                             
                                             <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Mother's Name English (মায়ের নাম)</label>
+                                                <label class="form-label small fw-bold">Mother's Name English (মায়ের নাম)</label>
                                                 <asp:TextBox ID="txtClientMother" runat="server" CssClass="form-control form-control-sm" placeholder="Mother's Name English"></asp:TextBox>
                                             </div>
                                             
                                             <div class="col-md-3">
-                                                <label class="form-label small fw-bold">Mother's Name Bangla (মায়ের নাম)</label>
+                                                <label class="form-label small fw-bold">Mother's Name Bangla (মায়ের নাম)</label>
                                                 <asp:TextBox ID="txtClientMotherBangla" runat="server" CssClass="form-control form-control-sm" placeholder="Mother's Name Bangla"></asp:TextBox>
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="form-label small fw-bold req">Client Mobile-1 (ক্লায়েন্ট মোবাইল)</label>
                                                 <asp:TextBox ID="txtClientPhone" runat="server" CssClass="form-control form-control-sm" placeholder="017xxxxxxxx"></asp:TextBox>
+                                                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtClientPhone"
+                                                    ErrorMessage="Please enter the client's mobile number" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ClientForm" />
                                             </div>
                                             
                                             <div class="col-md-3">
@@ -333,15 +366,33 @@
                                             </div>
                                             
                                             <div class="col-md-6">
-                                                <label class="form-label small fw-bold"> Parmanet Address English (ক্লায়েন্ট স্থায়ী ঠিকানা)</label>
+                                                <label class="form-label small fw-bold"> Parmanet Address English (ক্লায়েন্ট স্থায়ী ঠিকানা)</label>
                                                 <asp:TextBox ID="txtParmanetAddress" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2" placeholder="Parmanet Address English"></asp:TextBox>
                                             </div>
                                             
                                             <div class="col-md-6">
-                                                <label class="form-label small fw-bold"> Parmanet Address Bangla (ক্লায়েন্ট স্থায়ী ঠিকানা)</label>
+                                                <label class="form-label small fw-bold"> Parmanet Address Bangla (ক্লায়েন্ট স্থায়ী ঠিকানা)</label>
                                                 <asp:TextBox ID="txtParmanetAddressBangla" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="2" placeholder="Parmanet Address Bangla"></asp:TextBox>
                                             </div>
 
+                                            <!-- Photo upload + preview -->
+                                            <div class="col-md-2">
+                                                <label class="form-label small fw-bold">Client Photo (ছবি)</label>
+                                                <div class="client-photo-box">
+                                                    <asp:Image ID="imgClientPhotoPreview" runat="server"
+                                                        CssClass="client-photo-preview"
+                                                        ImageUrl="~/Images/no-photo.png" />
+                                                    <asp:FileUpload ID="fuClientPhoto" runat="server"
+                                                        CssClass="form-control form-control-sm"
+                                                        onchange="previewClientPhoto(this, '<%= imgClientPhotoPreview.ClientID %>');" />
+                                                    <asp:RegularExpressionValidator ID="revClientPhoto" runat="server"
+                                                        ControlToValidate="fuClientPhoto"
+                                                        ValidationExpression="^.+\.(jpg|jpeg|png|gif|JPG|JPEG|PNG|GIF)$"
+                                                        ErrorMessage="Only image files are allowed (jpg, png, gif)"
+                                                        CssClass="text-danger small" Display="Dynamic"
+                                                        ValidationGroup="ClientForm" />
+                                                </div>
+                                            </div>
                                         </div>
                                     </fieldset>
 
@@ -357,7 +408,6 @@
                                     <asp:PostBackTrigger ControlID="btnCancel" />
                                 </Triggers>
                             </asp:UpdatePanel>
-
                         </div>
                     </div>
                 </div>

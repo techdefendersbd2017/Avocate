@@ -360,7 +360,7 @@
                                                         <ItemTemplate>
                                                             <li>
 
-                                                                <a href='Deahboard.aspx?form=<%# System.Web.HttpUtility.UrlEncode(Eval("Form_Url").ToString()) %>'
+                                                                <a href='Dashboard.aspx?form=<%# System.Web.HttpUtility.UrlEncode(Eval("Form_Url").ToString()) %>'
                                                                    data-formurl='<%# Eval("Form_Url") %>'
                                                                    onclick="return loadPage(event, this);">
                                                                     <i class='<%# Eval("Icon_Class") %> me-1'></i>
@@ -399,6 +399,14 @@
 </form>
 
 <script>
+
+    /* ==========================================================
+       লগ ইনের পর ডিফল্ট হিসেবে যে পেজ অটো-ওপেন হবে।
+       ?TodayOnly=1 থাকলে CaseEntry পেজ আজকের তারিখের মামলা সার্চ করে দেখাবে।
+       ফোল্ডার/পাথ আপনার প্রজেক্ট অনুযায়ী ঠিক করে নিন।
+       ========================================================== */
+    var DEFAULT_HOME_FORM = "CaseManagement/CasesInformation/CaseEntry.aspx?TodayOnly=1";
+    var DEFAULT_HOME_TITLE = "আজকের মামলাসমূহ (Today's Cases)";
 
     document.addEventListener("DOMContentLoaded", function () {
         buildModuleDashboard();
@@ -479,18 +487,14 @@
 
     /**
      * Fires on click of a form link.
-     * - Plain left click: loads the page inside the iframe (SPA-style), same as before.
+     * - Plain left click: loads the page inside the iframe (SPA-style).
+     *   মেনু লিংক থেকে ঢুকলে পেজ আগের মতোই (TodayOnly ছাড়া) খুলবে।
      * - Ctrl/Cmd+Click or Shift+Click: browser's native "open link in new tab" behavior
-     *   is allowed to run (we do NOT call preventDefault). The href points back at
-     *   THIS dashboard page (Deahboard.aspx?form=...), not the raw child page, so the
-     *   new tab still shows the full dashboard shell (sidebar + navbar) -
-     *   autoOpenFromQueryString() then loads the requested form into its iframe.
-     * - Right click -> "Open link in new tab" from the context menu works the same way,
-     *   since a real href is present.
+     *   is allowed to run. The href points back at THIS dashboard page
+     *   (Dashboard.aspx?form=...), so the new tab still shows the full dashboard shell.
      */
     function loadPage(e, el) {
         if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) {
-            // Let the browser handle it natively (opens Deahboard.aspx?form=... in a new tab)
             return true;
         }
 
@@ -502,9 +506,8 @@
     }
 
     /**
-     * Actually loads a form's URL into the dashboard's iframe, updates the breadcrumb,
-     * and switches from the module-cards view to the page view. Shared by loadPage()
-     * (normal click) and autoOpenFromQueryString() (page opened via ?form=... in a new tab).
+     * Loads a form's URL into the dashboard's iframe, updates the breadcrumb,
+     * and switches from the module-cards view to the page view.
      */
     function openFormInDashboard(url, el) {
         if (!url) return;
@@ -539,15 +542,29 @@
     }
 
     /**
-     * If the dashboard was opened as Deahboard.aspx?form=<url> (i.e. from Ctrl+Click /
-     * "Open in new tab" on a menu link), automatically expand the right module/menu in
-     * the sidebar and load that page into the iframe - so the new tab looks exactly like
-     * the original tab would after clicking that same link.
+     * ডিফল্ট পেজ (আজকের মামলা) খোলে।
+     */
+    function openDefaultHomePage() {
+        openFormInDashboard(DEFAULT_HOME_FORM, null);
+
+        var titleBar = document.getElementById('pageTitleBar');
+        if (titleBar) {
+            titleBar.innerHTML = '<i class="bi bi-calendar-event text-primary"></i> ' + DEFAULT_HOME_TITLE;
+        }
+    }
+
+    /**
+     * - ?form=<url> থাকলে (Ctrl+Click / new tab): সংশ্লিষ্ট মডিউল/মেনু খুলে সেই ফর্ম লোড করে।
+     * - ?form না থাকলে (লগ ইনের পর সরাসরি Dashboard): CaseEntry পেজ আজকের মামলা সহ অটো-ওপেন।
      */
     function autoOpenFromQueryString() {
         var params = new URLSearchParams(window.location.search);
         var formUrl = params.get('form');
-        if (!formUrl) return;
+
+        if (!formUrl) {
+            openDefaultHomePage();
+            return;
+        }
 
         var links = document.querySelectorAll('.pages a[data-formurl]');
         var target = null;
@@ -630,61 +647,62 @@
             if (arrow) arrow.classList.remove("rotate");
         }
     });
-function searchMenu() {
-    var input = document.getElementById('<%= txtFormNameSearch.ClientID %>');
-    var term = input.value.trim().toLowerCase();
 
-    var moduleItems = document.querySelectorAll('.tree-root > li.module-item');
+    function searchMenu() {
+        var input = document.getElementById('<%= txtFormNameSearch.ClientID %>');
+        var term = input.value.trim().toLowerCase();
 
-    // সার্চ বক্স খালি হলে সব কিছু আগের অবস্থায় (collapsed) ফিরিয়ে দেওয়া
-    if (term === '') {
-        moduleItems.forEach(function(modLi) {
-            modLi.style.display = '';
-            var subUl = modLi.querySelector(':scope > ul.submenu');
-            if (subUl) {
-                subUl.style.display = 'none';
-                subUl.querySelectorAll('li').forEach(function(li) { li.style.display = ''; });
-                subUl.querySelectorAll('ul.pages').forEach(function(pagesUl) {
-                    pagesUl.style.display = 'none';
-                });
-                var icon = modLi.querySelector(':scope > a .toggle-icon');
-                if (icon) icon.classList.remove('rotate');
-            }
-        });
-        return;
-    }
+        var moduleItems = document.querySelectorAll('.tree-root > li.module-item');
 
-    moduleItems.forEach(function(modLi) {
-        var subUl = modLi.querySelector(':scope > ul.submenu');
-        var moduleHasMatch = false;
-
-        if (subUl) {
-            var menuLis = subUl.querySelectorAll(':scope > li');
-            menuLis.forEach(function(menuLi) {
-                var pagesUl = menuLi.querySelector(':scope > ul.pages');
-                var menuHasMatch = false;
-
-                if (pagesUl) {
-                    var formLis = pagesUl.querySelectorAll(':scope > li');
-                    formLis.forEach(function(formLi) {
-                        var a = formLi.querySelector('a[data-formurl]');
-                        var formName = a ? a.textContent.trim().toLowerCase() : '';
-                        var isMatch = formName.indexOf(term) > -1;
-                        formLi.style.display = isMatch ? '' : 'none';
-                        if (isMatch) menuHasMatch = true;
+        // সার্চ বক্স খালি হলে সব কিছু আগের অবস্থায় (collapsed) ফিরিয়ে দেওয়া
+        if (term === '') {
+            moduleItems.forEach(function(modLi) {
+                modLi.style.display = '';
+                var subUl = modLi.querySelector(':scope > ul.submenu');
+                if (subUl) {
+                    subUl.style.display = 'none';
+                    subUl.querySelectorAll('li').forEach(function(li) { li.style.display = ''; });
+                    subUl.querySelectorAll('ul.pages').forEach(function(pagesUl) {
+                        pagesUl.style.display = 'none';
                     });
+                    var icon = modLi.querySelector(':scope > a .toggle-icon');
+                    if (icon) icon.classList.remove('rotate');
                 }
-
-                menuLi.style.display = menuHasMatch ? '' : 'none';
-                if (pagesUl) pagesUl.style.display = menuHasMatch ? 'block' : 'none';
-                if (menuHasMatch) moduleHasMatch = true;
             });
+            return;
         }
 
-        modLi.style.display = moduleHasMatch ? '' : 'none';
-        if (subUl) subUl.style.display = moduleHasMatch ? 'block' : subUl.style.display;
-    });
-}
+        moduleItems.forEach(function(modLi) {
+            var subUl = modLi.querySelector(':scope > ul.submenu');
+            var moduleHasMatch = false;
+
+            if (subUl) {
+                var menuLis = subUl.querySelectorAll(':scope > li');
+                menuLis.forEach(function(menuLi) {
+                    var pagesUl = menuLi.querySelector(':scope > ul.pages');
+                    var menuHasMatch = false;
+
+                    if (pagesUl) {
+                        var formLis = pagesUl.querySelectorAll(':scope > li');
+                        formLis.forEach(function(formLi) {
+                            var a = formLi.querySelector('a[data-formurl]');
+                            var formName = a ? a.textContent.trim().toLowerCase() : '';
+                            var isMatch = formName.indexOf(term) > -1;
+                            formLi.style.display = isMatch ? '' : 'none';
+                            if (isMatch) menuHasMatch = true;
+                        });
+                    }
+
+                    menuLi.style.display = menuHasMatch ? '' : 'none';
+                    if (pagesUl) pagesUl.style.display = menuHasMatch ? 'block' : 'none';
+                    if (menuHasMatch) moduleHasMatch = true;
+                });
+            }
+
+            modLi.style.display = moduleHasMatch ? '' : 'none';
+            if (subUl) subUl.style.display = moduleHasMatch ? 'block' : subUl.style.display;
+        });
+    }
 
 </script>
 

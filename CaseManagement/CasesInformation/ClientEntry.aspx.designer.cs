@@ -51,6 +51,15 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.Button btnAddNewClient;
 
         /// <summary>
+        /// txtFile control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtFile;
+
+        /// <summary>
         /// txtFilterClientName control.
         /// </summary>
         /// <remarks>
@@ -132,6 +141,15 @@ namespace Avocate.CaseManagement.CasesInformation
         protected global::System.Web.UI.WebControls.HiddenField hdnClientID;
 
         /// <summary>
+        /// hdnExistingPhotoPath control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnExistingPhotoPath;
+
+        /// <summary>
         /// txtCliantID control.
         /// </summary>
         /// <remarks>
@@ -139,6 +157,15 @@ namespace Avocate.CaseManagement.CasesInformation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCliantID;
+
+        /// <summary>
+        /// txtFileNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtFileNo;
 
         /// <summary>
         /// txtClientName control.
@@ -274,6 +301,33 @@ namespace Avocate.CaseManagement.CasesInformation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtParmanetAddressBangla;
+
+        /// <summary>
+        /// imgClientPhotoPreview control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgClientPhotoPreview;
+
+        /// <summary>
+        /// fuClientPhoto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.FileUpload fuClientPhoto;
+
+        /// <summary>
+        /// revClientPhoto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revClientPhoto;
 
         /// <summary>
         /// lblMsg control.

@@ -19,8 +19,15 @@ namespace Avocate.CaseManagement.CasesInformation
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Dashboard (TodayOnly=1) থেকে এলে শুধু Next Hearing Date, Show ও গ্রিড দেখাবে
+            if (Request.QueryString["TodayOnly"] == "1")
+            {
+                form1.Attributes["class"] = "today-only";
+            }
+
             if (!IsPostBack)
             {
+                LoadCaseTypes();
                 showCase();
                 string clientIdParam = Request.QueryString["ClientID"];
                 string mode = Request.QueryString["Mode"];
@@ -32,7 +39,7 @@ namespace Avocate.CaseManagement.CasesInformation
                     if (mode == "Add")
                     {
                         // ------- Step 2 ফর্ম খুলে ক্লায়েন্ট প্রি-লোড করা -------
-                        LoadSelectedClientSummary(clientId);   // lblSelectedClientName, lblSelectedClientPhone সেট করবে
+                        LoadSelectedClientSummary(clientId);
                         hdnClientID.Value = clientId.ToString();
 
                         pnlList.Visible = false;
@@ -41,7 +48,7 @@ namespace Avocate.CaseManagement.CasesInformation
                     else
                     {
                         // ------- ViewCase / ডিফল্ট: লিস্ট প্যানেল, ক্লায়েন্ট দিয়ে ফিল্টার করা -------
-                        txtFilterClientName.Text = GetClientNameById(clientId); // ফিল্টার বক্সে নাম দেখানোর জন্য (ঐচ্ছিক)
+                        txtFilterClientName.Text = GetClientNameById(clientId);
 
                         pnlList.Visible = true;
                         pnlDetails.Visible = false;
@@ -54,8 +61,56 @@ namespace Avocate.CaseManagement.CasesInformation
                     // কোনো ClientID ছাড়া সরাসরি পেজ ওপেন হলে সাধারণ লিস্ট
                     pnlList.Visible = true;
                     pnlDetails.Visible = false;
-                    BindCaseGrid(null);
+
+                    if (Request.QueryString["TodayOnly"] == "1")
+                    {
+                        // Dashboard থেকে অটো-ওপেন: আজকের তারিখ ফিল্টারে বসিয়ে সার্চ করা
+                        txtFilterNextDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
+                        showCase();
+                    }
+                    else
+                    {
+                        // মেনু লিংক থেকে এলে আগের মতোই
+                        BindCaseGrid(null);
+                    }
                 }
+            }
+        }
+
+        private void LoadCaseTypes()
+        {
+            try
+            {
+                con = conn.openConnection();
+                string query = "SELECT * FROM CaseTypes ORDER BY TypeName";
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    // --- Filter dropdown (list panel) ---
+                    ddlFilterCaseType.DataSource = dt;
+                    ddlFilterCaseType.DataTextField = "TypeName";
+                    ddlFilterCaseType.DataValueField = "Id";
+                    ddlFilterCaseType.DataBind();
+                    ddlFilterCaseType.Items.Insert(0, new ListItem("--All Type--", "0"));
+
+                    // --- Case Entry form dropdown (Add/Edit) ---
+                    ddlCaseType.DataSource = dt;
+                    ddlCaseType.DataTextField = "TypeName";
+                    ddlCaseType.DataValueField = "Id";
+                    ddlCaseType.DataBind();
+                    ddlCaseType.Items.Insert(0, new ListItem("--Select Case Type--", "0"));
+                }
+            }
+            catch (Exception ex)
+            {
+                lblMsg.Text = ex.Message;
+            }
+            finally
+            {
+                if (con != null && con.State == ConnectionState.Open) con.Close();
             }
         }
 
@@ -258,15 +313,18 @@ namespace Avocate.CaseManagement.CasesInformation
             txtSubject.Text = "";
             txtFilingDate.Text = "";
             txtClaimAmount.Text = "";
+            txtNextHearingDate.Text = "";
 
             lblMsg.Text = "";
         }
 
+        // ===== "+ Add New Case" =====
+        // নতুন ক্লায়েন্ট যোগ করতে ClientEntry পেজে পাঠানো হয় (সরাসরি নতুন ক্লায়েন্ট ফর্ম ওপেন হবে)।
+        // ক্লায়েন্ট সেভ হলে ClientEntry থেকে স্বয়ংক্রিয়ভাবে এই পেজের কেস ফর্মে ফিরে আসবে।
         protected void BtnAddNew_Click(object sender, EventArgs e)
         {
-            hdnClientID.Value = "";
-            pnlList.Visible = false;
-            pnlDetails.Visible = false;
+            Response.Redirect("ClientEntry.aspx?Mode=AddClient", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         protected void btnClientBackToList_Click(object sender, EventArgs e)
@@ -295,6 +353,7 @@ namespace Avocate.CaseManagement.CasesInformation
         {
             showCase();
         }
+
         private void showCase()
         {
             SqlConnection con = null;
@@ -319,6 +378,7 @@ namespace Avocate.CaseManagement.CasesInformation
 
                     string status = ddlFilterStatus.SelectedValue;
                     cmd.Parameters.AddWithValue("@Status", string.IsNullOrEmpty(status) || status == "0" ? (object)DBNull.Value : status);
+
                     string nextHearingDate = txtFilterNextDate.Text.Trim();
                     cmd.Parameters.AddWithValue("@NextHearingDate", string.IsNullOrEmpty(nextHearingDate) ? (object)DBNull.Value : (object)Convert.ToDateTime(nextHearingDate));
 
@@ -357,9 +417,16 @@ namespace Avocate.CaseManagement.CasesInformation
             else if (e.CommandName == "ReportView")
             {
                 int caseId = Convert.ToInt32(e.CommandArgument);
-                // পরে Report page এ রিডাইরেক্ট করতে পারবেন
+
+                // দ্রষ্টব্য: CaseReport.aspx যদি Request.QueryString["CaseID"] পড়ে, তবে নিচের "ClientID" বদলে "CaseID" দিন।
+                string url = "CaseReport.aspx?ClientID=" + caseId;
+
+                // নতুন ট্যাবে পেজ ওপেন করার জন্য জাভাস্ক্রিপ্ট স্ক্রিপ্ট রেজিস্টার করা
+                string script = "window.open('" + url + "', '_blank');";
+                ClientScript.RegisterStartupScript(this.GetType(), "OpenWin", script, true);
             }
         }
+
         private void LoadCaseForEdit(int caseId)
         {
             SqlConnection con = null;
@@ -437,6 +504,7 @@ namespace Avocate.CaseManagement.CasesInformation
                 item.Selected = true;
             }
         }
+
         protected void btnAddParty_Click(object sender, EventArgs e)
         {
         }
@@ -454,6 +522,19 @@ namespace Avocate.CaseManagement.CasesInformation
                 return;
             }
 
+            // সাল ভ্যালিডেশন (খালি/ভুল হলে Exception না দিয়ে মেসেজ দেখানো)
+            int caseYear;
+            if (!int.TryParse(txtCaseYear.Text.Trim(), out caseYear))
+            {
+                lblMsg.ForeColor = System.Drawing.Color.Red;
+                lblMsg.Text = "অনুগ্রহ করে সঠিক সাল (Year) লিখুন।";
+                return;
+            }
+
+            // ফিক্স: নতুন নাকি আপডেট — সেভ করার আগেই নির্ধারণ করা হচ্ছে
+            // (আগে সেভের পর hdnCaseID এ নতুন ID বসে যেত, ফলে সবসময় "আপডেট" মেসেজ আসত)
+            bool isNew = string.IsNullOrEmpty(hdnCaseID.Value) || hdnCaseID.Value == "0";
+
             SqlConnection con = null;
             try
             {
@@ -461,7 +542,8 @@ namespace Avocate.CaseManagement.CasesInformation
                 using (SqlCommand cmd = new SqlCommand("usp_CaseEntries_Insert", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    if (string.IsNullOrEmpty(hdnCaseID.Value) || hdnCaseID.Value == "0")
+
+                    if (isNew)
                     {
                         cmd.Parameters.AddWithValue("@CaseID", DBNull.Value);
                     }
@@ -472,7 +554,7 @@ namespace Avocate.CaseManagement.CasesInformation
 
                     cmd.Parameters.AddWithValue("@ClientID", Convert.ToInt32(hdnClientID.Value));
                     cmd.Parameters.AddWithValue("@CaseNo", txtCaseNo.Text.Trim());
-                    cmd.Parameters.AddWithValue("@CaseYear", Convert.ToInt32(txtCaseYear.Text.Trim()));
+                    cmd.Parameters.AddWithValue("@CaseYear", caseYear);
                     cmd.Parameters.AddWithValue("@CaseType", ddlCaseType.SelectedValue);
 
                     cmd.Parameters.AddWithValue("@Section",
@@ -497,14 +579,13 @@ namespace Avocate.CaseManagement.CasesInformation
                     cmd.Parameters.AddWithValue("@ClaimAmount",
                         string.IsNullOrEmpty(txtClaimAmount.Text) ? (object)DBNull.Value : (object)Convert.ToDecimal(txtClaimAmount.Text.Trim()));
 
-                    // আপনার আগের কোডে এই লাইনে ClaimAmount চেক করা ছিল, এটিকে ঠিক করে NextHearingDate করা হয়েছে
                     cmd.Parameters.AddWithValue("@NextHearingDate",
                         string.IsNullOrEmpty(txtNextHearingDate.Text) ? (object)DBNull.Value : (object)Convert.ToDateTime(txtNextHearingDate.Text.Trim()));
 
                     cmd.Parameters.AddWithValue("@CreatedBy",
                         (object)(Session["UserName"] ?? DBNull.Value));
 
-                    // প্রসিডিউরে আউটপুট প্যারামিটারের নাম @ResultCaseID দেওয়া হয়েছে
+                    // প্রসিডিউরে আউটপুট প্যারামিটারের নাম @ResultCaseID
                     SqlParameter outParam = new SqlParameter("@ResultCaseID", SqlDbType.Int)
                     {
                         Direction = ParameterDirection.Output
@@ -519,12 +600,15 @@ namespace Avocate.CaseManagement.CasesInformation
 
                 lblMsg.ForeColor = System.Drawing.Color.Green;
 
-                // মেসেজটিকে ডাইনামিক করা যেতে পারে (ইনসার্ট নাকি আপডেট বুঝার জন্য)
-                string successMsg = (string.IsNullOrEmpty(hdnCaseID.Value) || hdnCaseID.Value == "0")
+                string successMsg = isNew
                                     ? "মামলাটি সফলভাবে সংরক্ষণ করা হয়েছে!"
                                     : "মামলার তথ্য সফলভাবে আপডেট করা হয়েছে!";
 
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", "alert('" + successMsg + "');", true);
+
+                // সেভের পর ফর্ম রিসেট করে লিস্টে ফেরা, যেন পরের বার পুরনো ডাটা/ID না থেকে যায়
+                hdnCaseID.Value = "";
+                ClearCaseFormFields();
 
                 pnlDetails.Visible = false;
                 pnlList.Visible = true;
@@ -533,12 +617,13 @@ namespace Avocate.CaseManagement.CasesInformation
             {
                 lblMsg.ForeColor = System.Drawing.Color.Red;
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert",
-                    "alert('" + ex.Message.Replace("'", "\\'") + "');", true);
+                    "alert('" + ex.Message.Replace("'", "\\'").Replace("\r", " ").Replace("\n", " ") + "');", true);
             }
             finally
             {
                 if (con != null && con.State != ConnectionState.Closed) con.Close();
             }
+            showCase();
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
